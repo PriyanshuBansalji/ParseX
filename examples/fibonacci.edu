@@ -1,0 +1,16 @@
+program Fibonacci
+
+  function fibonacci(int n) returns int
+    if n <= 1 then
+      return n
+    else
+      int f1 = fibonacci(n - 1)
+      int f2 = fibonacci(n - 2)
+      return f1 + f2
+    endif
+  endfunction
+
+  int result = fibonacci(10)
+  write result
+
+endprogram

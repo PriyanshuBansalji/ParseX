@@ -1,0 +1,7 @@
+program first
+    int i = 90
+    while i>0 do
+        write i
+        i = i - 1
+    endwhile
+endprogram

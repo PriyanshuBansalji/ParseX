@@ -1,0 +1,20 @@
+program ArraySum
+
+  array int numbers[5]
+  numbers[0] = 10
+  numbers[1] = 20
+  numbers[2] = 30
+  numbers[3] = 15
+  numbers[4] = 25
+  
+  int sum = 0
+  int i = 0
+  
+  while i < 5 do
+    sum = sum + numbers[i]
+    i = i + 1
+  endwhile
+  
+  write sum
+
+endprogram

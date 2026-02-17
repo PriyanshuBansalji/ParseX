@@ -1,0 +1,483 @@
+# EDULANG Formal Grammar (EBNF)
+
+## Complete Grammar in Extended Backus-Naur Form
+
+```ebnf
+(* EDULANG - Educational Programming Language Grammar *)
+(* This file specifies the complete grammar in EBNF notation *)
+
+(* ========================================================================= *)
+(* PROGRAM STRUCTURE *)
+(* ========================================================================= *)
+
+program              = "program" IDENTIFIER declarations statements "endprogram" ;
+
+declarations         = declaration* ;
+
+declaration          = type_declaration
+                     | array_declaration
+                     | function_declaration ;
+
+type_declaration     = type IDENTIFIER ( "=" expression )? ;
+
+array_declaration    = "array" type IDENTIFIER "[" INTEGER "]" ;
+
+function_declaration = "function" IDENTIFIER "(" param_list? ")" 
+                       ( "returns" type )? statements "endfunction" ;
+
+param_list           = parameter ( "," parameter )* ;
+
+parameter            = type IDENTIFIER ;
+
+(* ========================================================================= *)
+(* TYPES *)
+(* ========================================================================= *)
+
+type                 = "int"
+                     | "float"
+                     | "bool"
+                     | "string" ;
+
+(* ========================================================================= *)
+(* STATEMENTS *)
+(* ========================================================================= *)
+
+statements           = statement* ;
+
+statement            = assignment_statement
+                     | if_statement
+                     | while_statement
+                     | return_statement
+                     | write_statement
+                     | read_statement
+                     | declaration ;
+
+assignment_statement = IDENTIFIER ( "[" expression "]" )? "=" expression ;
+
+if_statement         = "if" expression "then" statements 
+                       ( "else" statements )? "endif" ;
+
+while_statement      = "while" expression "do" statements "endwhile" ;
+
+return_statement     = "return" expression? ;
+
+write_statement      = "write" expression ;
+
+read_statement       = "read" IDENTIFIER ;
+
+(* ========================================================================= *)
+(* EXPRESSIONS - ORDERED BY PRECEDENCE (lowest to highest) *)
+(* ========================================================================= *)
+
+expression           = logical_or_expression ;
+
+logical_or_expression = logical_and_expression ( "or" logical_and_expression )* ;
+
+logical_and_expression = equality_expression ( "and" equality_expression )* ;
+
+equality_expression  = relational_expression ( ( "==" | "!=" ) relational_expression )* ;
+
+relational_expression = additive_expression ( ( "<" | ">" | "<=" | ">=" ) additive_expression )* ;
+
+additive_expression  = multiplicative_expression ( ( "+" | "-" ) multiplicative_expression )* ;
+
+multiplicative_expression = unary_expression ( ( "*" | "/" | "%" ) unary_expression )* ;
+
+unary_expression     = ( "-" | "not" )? postfix_expression ;
+
+postfix_expression   = primary_expression ;
+
+primary_expression   = literal
+                     | variable_reference
+                     | array_access
+                     | function_call
+                     | "(" expression ")" ;
+
+(* ========================================================================= *)
+(* PRIMARY EXPRESSIONS *)
+(* ========================================================================= *)
+
+literal              = INTEGER
+                     | FLOATING
+                     | STRING
+                     | BOOLEAN ;
+
+BOOLEAN              = "true" | "false" ;
+
+variable_reference   = IDENTIFIER ;
+
+array_access         = IDENTIFIER "[" expression "]" ;
+
+function_call        = IDENTIFIER "(" argument_list? ")" ;
+
+argument_list        = expression ( "," expression )* ;
+
+(* ========================================================================= *)
+(* LEXICAL ELEMENTS *)
+(* ========================================================================= *)
+
+IDENTIFIER           = ( LETTER | "_" ) ( LETTER | DIGIT | "_" )* ;
+
+INTEGER              = DIGIT+ ;
+
+FLOATING             = DIGIT+ "." DIGIT+
+                     | DIGIT+ ( "e" | "E" ) ( "+" | "-" )? DIGIT+ ;
+
+STRING               = '"' { CHAR | ESCAPE_SEQ } '"' ;
+
+ESCAPE_SEQ           = "\\" ( '"' | "n" | "t" | "\\" ) ;
+
+CHAR                 = ? any character except '"' and '\' ? ;
+
+LETTER               = ? [a-zA-Z] ? ;
+
+DIGIT                = ? [0-9] ? ;
+
+(* ========================================================================= *)
+(* KEYWORDS *)
+(* ========================================================================= *)
+
+KEYWORDS             = "program"      | "endprogram"
+                     | "int"          | "float"
+                     | "bool"         | "string"
+                     | "array"        | "function"
+                     | "endfunction"  | "returns"
+                     | "return"       | "if"
+                     | "then"         | "else"
+                     | "endif"        | "while"
+                     | "do"           | "endwhile"
+                     | "true"         | "false"
+                     | "write"        | "read"
+                     | "and"          | "or"
+                     | "not" ;
+
+(* ========================================================================= *)
+(* OPERATORS *)
+(* ========================================================================= *)
+
+(* Arithmetic Operators *)
+ARITHMETIC_OP        = "+" | "-" | "*" | "/" | "%" ;
+
+(* Relational Operators *)
+RELATIONAL_OP        = "<" | ">" | "<=" | ">=" ;
+
+(* Equality Operators *)
+EQUALITY_OP          = "==" | "!=" ;
+
+(* Logical Operators *)
+LOGICAL_OP           = "and" | "or" | "not" ;
+
+(* Assignment *)
+ASSIGNMENT_OP        = "=" ;
+
+(* ========================================================================= *)
+(* DELIMITERS *)
+(* ========================================================================= *)
+
+DELIMITERS           = "(" | ")" | "[" | "]" | "," ;
+
+(* ========================================================================= *)
+(* COMMENTS *)
+(* ========================================================================= *)
+
+COMMENT              = "//" { ? any character except newline ? } NEWLINE ;
+
+(* ========================================================================= *)
+(* WHITESPACE *)
+(* ========================================================================= *)
+
+WHITESPACE           = ? space, tab, newline ? ;
+
+```
+
+---
+
+## Operator Precedence & Associativity
+
+Higher precedence operators bind tighter (are evaluated first).
+
+| Precedence | Operator | Associativity | Type |
+|-----------|----------|---------------|------|
+| 1 (highest) | ( ) [ ] | left-to-right | Primary |
+| 2 | - not | right-to-left | Unary |
+| 3 | * / % | left-to-right | Multiplicative |
+| 4 | + - | left-to-right | Additive |
+| 5 | < > <= >= | left-to-right | Relational |
+| 6 | == != | left-to-right | Equality |
+| 7 | and | left-to-right | Logical AND |
+| 8 (lowest) | or | left-to-right | Logical OR |
+
+### Example Parsing with Precedence
+
+Expression: `2 + 3 * 4 == 14`
+
+Parse order:
+1. `3 * 4` → 12 (higher precedence)
+2. `2 + 12` → 14 (next precedence)
+3. `14 == 14` → true (lowest precedence)
+
+Tree:
+```
+        ==
+       /  \
+      +    14
+     / \
+    2   *
+       / \
+      3   4
+```
+
+---
+
+## Example Programs in Context
+
+### Example 1: Function with Recursion
+
+```edulang
+program Factorial
+
+  function factorial(int n) returns int
+    if n <= 1 then
+      return 1
+    else
+      int result = n * factorial(n - 1)
+      return result
+    endif
+  endfunction
+
+  int num = 5
+  int result = factorial(num)
+  write result
+
+endprogram
+```
+
+### Example 2: Loops and Arrays
+
+```edulang
+program ArrayOperations
+
+  array int data[3]
+  data[0] = 10
+  data[1] = 20
+  data[2] = 30
+  
+  int sum = 0
+  int i = 0
+  
+  while i < 3 do
+    sum = sum + data[i]
+    i = i + 1
+  endwhile
+  
+  write sum
+
+endprogram
+```
+
+### Example 3: Type Conversions
+
+```edulang
+program TypeDemo
+
+  int x = 5
+  float y = 3.14
+  float result = x + y    // int promoted to float
+  
+  write result            // Outputs: 8.140000
+
+endprogram
+```
+
+---
+
+## Grammar Features
+
+### What's Supported
+- ✓ Variables of all basic types
+- ✓ Arrays (fixed-size)
+- ✓ Functions (with parameters and return types)
+- ✓ Control flow (if-else, while)
+- ✓ All arithmetic operators
+- ✓ All comparison operators
+- ✓ Logical operators (and, or, not)
+- ✓ Comments (//)
+- ✓ Type promotion (int → float)
+
+### What's NOT Supported
+- ✗ Classes or objects
+- ✗ Pointers or references
+- ✗ Dynamic allocation (new, malloc)
+- ✗ Structs or unions
+- ✗ Enumerations
+- ✗ For loops (only while)
+- ✗ Switch statements
+- ✗ Do-while loops
+- ✗ Try-catch or exceptions
+- ✗ Generics or templates
+- ✗ Namespaces
+
+These could be added in future extensions!
+
+---
+
+## Derivation Example
+
+Show how a simple program derives from the grammar:
+
+```
+program 
+  → "program" IDENTIFIER declarations statements "endprogram"
+  → "program" "HelloWorld" declarations statements "endprogram"
+  → "program" "HelloWorld" [] statements "endprogram"
+  → "program" "HelloWorld" [] statement* "endprogram"
+  → "program" "HelloWorld" [] write_statement "endprogram"
+  → "program" "HelloWorld" [] "write" expression "endprogram"
+  → "program" "HelloWorld" [] "write" STRING "endprogram"
+  → "program" "HelloWorld" [] "write" "\"Hello, World!\"" "endprogram"
+
+Result: program HelloWorld write "Hello, World!" endprogram
+```
+
+---
+
+## Context-Free Grammar (CFG) Form
+
+This is the same grammar in traditional context-free notation (for reference):
+
+```
+<program> ::= program <identifier> <declarations> <statements> endprogram
+
+<declarations> ::= <declaration> <declarations> | ε
+
+<declaration> ::= <type> <identifier> 
+                | <type> <identifier> = <expression>
+                | array <type> <identifier> [ <integer> ]
+                | function <identifier> ( <param_list> ) returns <type> <statements> endfunction
+
+<param_list> ::= <parameter> | <parameter> , <param_list>
+
+<parameter> ::= <type> <identifier>
+
+<type> ::= int | float | bool | string
+
+<statements> ::= <statement> <statements> | ε
+
+<statement> ::= <assignment>
+              | <if_statement>
+              | <while_statement>
+              | <return_statement>
+              | <write_statement>
+              | <read_statement>
+              | <declaration>
+
+<assignment> ::= <identifier> = <expression>
+               | <identifier> [ <expression> ] = <expression>
+
+<if_statement> ::= if <expression> then <statements> endif
+                 | if <expression> then <statements> else <statements> endif
+
+<while_statement> ::= while <expression> do <statements> endwhile
+
+<return_statement> ::= return | return <expression>
+
+<write_statement> ::= write <expression>
+
+<read_statement> ::= read <identifier>
+
+<expression> ::= <logical_or>
+
+<logical_or> ::= <logical_and> | <logical_or> or <logical_and>
+
+<logical_and> ::= <equality> | <logical_and> and <equality>
+
+<equality> ::= <relational> | <equality> == <relational> | <equality> != <relational>
+
+<relational> ::= <additive> 
+               | <relational> < <additive>
+               | <relational> > <additive>
+               | <relational> <= <additive>
+               | <relational> >= <additive>
+
+<additive> ::= <multiplicative> 
+             | <additive> + <multiplicative>
+             | <additive> - <multiplicative>
+
+<multiplicative> ::= <unary>
+                   | <multiplicative> * <unary>
+                   | <multiplicative> / <unary>
+                   | <multiplicative> % <unary>
+
+<unary> ::= <primary>
+          | - <unary>
+          | not <unary>
+
+<primary> ::= <integer>
+            | <floating>
+            | <string>
+            | <boolean>
+            | <identifier>
+            | <identifier> [ <expression> ]
+            | <identifier> ( <arg_list> )
+            | ( <expression> )
+
+<arg_list> ::= <expression> | <expression> , <arg_list> | ε
+
+<identifier> ::= <letter> | <identifier> <alphanumeric> | <identifier> _
+
+<integer> ::= <digit> | <integer> <digit>
+
+<floating> ::= <integer> . <integer>
+             | <integer> e <integer>
+             | <integer> E <integer>
+
+<string> ::= " <chars> "
+
+<boolean> ::= true | false
+
+<letter> ::= [a-zA-Z]
+<digit> ::= [0-9]
+<alphanumeric> ::= <letter> | <digit>
+```
+
+---
+
+## Notes for Compiler Implementation
+
+### Tokenizer Handling
+The grammar uses uppercase names (IDENTIFIER, INTEGER, etc.) for tokens.
+The lexer must handle:
+- Keyword recognition (case-sensitive)
+- Multi-character operators (==, !=, <=, >=)
+- Escape sequences in strings (\n, \t, \", \\)
+- Comments (skip //...)
+- Whitespace (skip or use for token separation)
+
+### Parser Implementation
+Using recursive descent:
+- Each non-terminal becomes a parse function
+- Terminals (tokens) are matched with `check()` or `match()`
+- Left-recursion eliminated by iteration (e.g., for expressions)
+- Operator precedence through function nesting
+
+### Semantic Validation
+Additional rules not in grammar:
+- Variables must be declared before use
+- Array indices must be integers
+- Function names must be unique
+- Function calls must have matching parameter counts
+- Return type must match function declaration
+- No cyclic function calls allowed (though not explicitly checked)
+
+---
+
+## Grammar Correctness
+
+This grammar is **LL(1) compatible** with careful lookahead:
+- No left-recursion (handled by repetition)
+- Unambiguous (each construct has unique structure)
+- Complete (covers all intended programs)
+
+**Not supported:** Ambiguous programs like `if a then if b then c else d`
+(This uses explicit endif to avoid dangling-else ambiguity)
+
