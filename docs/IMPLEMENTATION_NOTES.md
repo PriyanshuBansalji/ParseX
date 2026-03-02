@@ -1,47 +1,47 @@
-# EDULANG Implementation Notes & Architecture
+# ParseX Implementation Notes & Architecture
 
 ## Project Completion Summary
 
-EDULANG is a complete educational compiler project demonstrating all compiler phases. This document provides technical implementation details and architecture guidance.
+ParseX is a complete educational compiler project demonstrating all compiler phases. This document provides technical implementation details and architecture guidance.
 
 ---
 
 ## Complete File Structure
 
 ```
-d:/Edulang/
-├── CMakeLists.txt                    # CMake configuration
-├── Makefile                          # Make build system
-├── LANGUAGE_DESIGN.md                # Comprehensive design (100+ pages)
-├── README.md                         # Quick start guide
-│
-├── src/                              # Compiler source code
-│   ├── main.cpp                      # Entry point (200 lines)
-│   ├── token.h                       # Token definitions (250 lines)
-│   ├── lexer.h / lexer.cpp          # Tokenization (400 lines)
-│   ├── parser.h / parser.cpp         # Parsing (600 lines)
-│   ├── ast.h / ast.cpp              # AST definitions (400 lines)
-│   ├── symbol_table.h / symbol_table.cpp  # Symbol table (150 lines)
-│   ├── semantic_analyzer.h / semantic_analyzer.cpp  # Type checking (600 lines)
-│   └── code_generator.h / code_generator.cpp  # Code generation (450 lines)
-│
-├── examples/                         # Sample programs
-│   ├── hello_world.edu              # 5 lines
-│   ├── fibonacci.edu                # 15 lines
-│   ├── variables.edu                # 10 lines
-│   ├── array_sum.edu                # 20 lines
-│   ├── loops.edu                    # 15 lines
-│   └── generated/                   # Generated C files
-│
-├── tests/                            # Test infrastructure (ready for unit tests)
-│   ├── test_lexer.cpp
-│   ├── test_parser.cpp
-│   ├── test_semantic.cpp
-│   └── test_codegen.cpp
-│
-└── docs/
-    ├── VIVA_GUIDE.md                # Viva preparation (40 pages)
-    └── GRAMMAR.ebnf                 # Formal grammar definition
+d:/ParseX/
+â”œâ”€â”€ CMakeLists.txt                    # CMake configuration
+â”œâ”€â”€ Makefile                          # Make build system
+â”œâ”€â”€ LANGUAGE_DESIGN.md                # Comprehensive design (100+ pages)
+â”œâ”€â”€ README.md                         # Quick start guide
+â”‚
+â”œâ”€â”€ src/                              # Compiler source code
+â”‚   â”œâ”€â”€ main.cpp                      # Entry point (200 lines)
+â”‚   â”œâ”€â”€ token.h                       # Token definitions (250 lines)
+â”‚   â”œâ”€â”€ lexer.h / lexer.cpp          # Tokenization (400 lines)
+â”‚   â”œâ”€â”€ parser.h / parser.cpp         # Parsing (600 lines)
+â”‚   â”œâ”€â”€ ast.h / ast.cpp              # AST definitions (400 lines)
+â”‚   â”œâ”€â”€ symbol_table.h / symbol_table.cpp  # Symbol table (150 lines)
+â”‚   â”œâ”€â”€ semantic_analyzer.h / semantic_analyzer.cpp  # Type checking (600 lines)
+â”‚   â””â”€â”€ code_generator.h / code_generator.cpp  # Code generation (450 lines)
+â”‚
+â”œâ”€â”€ examples/                         # Sample programs
+â”‚   â”œâ”€â”€ hello_world.px              # 5 lines
+â”‚   â”œâ”€â”€ fibonacci.px                # 15 lines
+â”‚   â”œâ”€â”€ variables.px                # 10 lines
+â”‚   â”œâ”€â”€ array_sum.px                # 20 lines
+â”‚   â”œâ”€â”€ loops.px                    # 15 lines
+â”‚   â””â”€â”€ generated/                   # Generated C files
+â”‚
+â”œâ”€â”€ tests/                            # Test infrastructure (ready for unit tests)
+â”‚   â”œâ”€â”€ test_lexer.cpp
+â”‚   â”œâ”€â”€ test_parser.cpp
+â”‚   â”œâ”€â”€ test_semantic.cpp
+â”‚   â””â”€â”€ test_codegen.cpp
+â”‚
+â””â”€â”€ docs/
+    â”œâ”€â”€ VIVA_GUIDE.md                # Viva preparation (40 pages)
+    â””â”€â”€ GRAMMAR.ebnf                 # Formal grammar definition
 ```
 
 **Total:** ~3500 lines of well-documented C++ code
@@ -90,9 +90,9 @@ class Lexer {
     
     // State machine:
     void skipWhitespace();
-    Token makeKeywordOrIdentifier();  // α... → keyword or identifier
-    Token makeNumber();               // 0-9... → integer or float
-    Token makeString();               // "..." → string literal
+    Token makeKeywordOrIdentifier();  // Î±... â†’ keyword or identifier
+    Token makeNumber();               // 0-9... â†’ integer or float
+    Token makeString();               // "..." â†’ string literal
     Token makeOperator();             // +, ==, etc.
 };
 ```
@@ -230,15 +230,15 @@ class SymbolTable {
 **Scoping mechanism:**
 ```
 Global scope [a, b, add()]
-├─ Function add() scope [x, y, result]
-└─ Function main() scope [i, sum]
+â”œâ”€ Function add() scope [x, y, result]
+â””â”€ Function main() scope [i, sum]
 ```
 
 **Lookup order:**
 ```
 lookup("x"):
-    Search in innermost scope → Found? Return it
-    Search in next scope → Found? Return it
+    Search in innermost scope â†’ Found? Return it
+    Search in next scope â†’ Found? Return it
     Continue until global scope
     Not found? Return null
 ```
@@ -267,7 +267,7 @@ class SemanticAnalyzer : public ASTVisitor {
 
 2. **Type checking:**
    - Compatible types in assignments
-   - Implicit promotion int → float
+   - Implicit promotion int â†’ float
    - Array indices are integers
    - Function return types match
 
@@ -309,27 +309,27 @@ For each node type:
 
 **Type mapping:**
 ```
-EDULANG → C
-int     → int
-float   → float
-bool    → int (0 = false, 1 = true)
-string  → char*
+ParseX â†’ C
+int     â†’ int
+float   â†’ float
+bool    â†’ int (0 = false, 1 = true)
+string  â†’ char*
 ```
 
 **Operator mapping:**
 ```
-and     → &&
-or      → ||
-not     → !
-==, !=, <, >, <=, >= → same as C
-+, -, *, /, % → same as C
+and     â†’ &&
+or      â†’ ||
+not     â†’ !
+==, !=, <, >, <=, >= â†’ same as C
++, -, *, /, % â†’ same as C
 ```
 
 **I/O mapping:**
 ```
-write x       → printf("%d\n", x);
-write "text"  → printf("text\n");
-read x        → scanf("%d", &x);
+write x       â†’ printf("%d\n", x);
+write "text"  â†’ printf("text\n");
+read x        â†’ scanf("%d", &x);
 ```
 
 ---
@@ -340,21 +340,21 @@ read x        → scanf("%d", &x);
 
 ```
 main()
-  ├─ readFile(input_file)
-  │
-  ├─ Lexer::tokenize()
-  │   └─ Returns: std::vector<Token>
-  │
-  ├─ Parser::parse()
-  │   └─ Returns: std::unique_ptr<ProgramNode> (AST)
-  │
-  ├─ SemanticAnalyzer::analyze()
-  │   └─ Validates AST, sets type information
-  │
-  ├─ CodeGenerator::generate()
-  │   └─ Returns: std::string (C code)
-  │
-  └─ writeFile(output_file, c_code)
+  â”œâ”€ readFile(input_file)
+  â”‚
+  â”œâ”€ Lexer::tokenize()
+  â”‚   â””â”€ Returns: std::vector<Token>
+  â”‚
+  â”œâ”€ Parser::parse()
+  â”‚   â””â”€ Returns: std::unique_ptr<ProgramNode> (AST)
+  â”‚
+  â”œâ”€ SemanticAnalyzer::analyze()
+  â”‚   â””â”€ Validates AST, sets type information
+  â”‚
+  â”œâ”€ CodeGenerator::generate()
+  â”‚   â””â”€ Returns: std::string (C code)
+  â”‚
+  â””â”€ writeFile(output_file, c_code)
 ```
 
 ### Error Handling
@@ -529,14 +529,14 @@ TEST(CodeGenerator, GeneratesValidC) {
 
 ### Integration Tests
 ```cpp
-// Compile EDULANG → C → Executable → Run
+// Compile ParseX â†’ C â†’ Executable â†’ Run
 // Verify output matches expected
 ```
 
 ### Verification
 ```bash
 # Each example program:
-edulang program.edu -o program.c
+ParseX program.px -o program.c
 gcc -o program program.c
 ./program  # Check output
 ```
@@ -603,13 +603,13 @@ These are acceptable for an educational compiler!
 
 ### Build with debugging symbols:
 ```bash
-g++ -std=c++17 -g -O0 src/*.cpp -o edulang
-gdb ./edulang
+g++ -std=c++17 -g -O0 src/*.cpp -o ParseX
+gdb ./ParseX
 ```
 
 ### Verbose compilation output:
 ```bash
-./edulang program.edu -o program.c -v
+./ParseX program.px -o program.c -v
 ```
 
 ### Add debug output in code:
@@ -641,12 +641,12 @@ if (verbose) {
 
 ## Final Notes
 
-EDULANG successfully demonstrates:
-1. ✓ Lexical analysis (tokenization)
-2. ✓ Syntax analysis (parsing)
-3. ✓ Semantic analysis (type checking, scoping)
-4. ✓ Code generation (C output)
-5. ✓ Complete compilation pipeline
+ParseX successfully demonstrates:
+1. âœ“ Lexical analysis (tokenization)
+2. âœ“ Syntax analysis (parsing)
+3. âœ“ Semantic analysis (type checking, scoping)
+4. âœ“ Code generation (C output)
+5. âœ“ Complete compilation pipeline
 
 The project is suitable for:
 - Final-year Computer Science project

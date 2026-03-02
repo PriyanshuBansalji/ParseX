@@ -8,7 +8,7 @@
 // Forward declaration
 class ASTVisitor;
 
-/**
+/*
  * Base class for all AST nodes
  */
 class Node {
@@ -17,7 +17,7 @@ public:
     virtual void accept(ASTVisitor* visitor) = 0;
 };
 
-/**
+/*
  * Expression node base class
  */
 class ExprNode : public Node {
@@ -227,7 +227,8 @@ public:
 // VISITOR INTERFACE
 // ============================================================================
 
-class ASTVisitor {
+class ASTVisitor 
+{
 public:
     virtual ~ASTVisitor() = default;
     

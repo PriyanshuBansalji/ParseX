@@ -1,9 +1,9 @@
-# EDULANG Quick Reference Card
+# ParseX Quick Reference Card
 
 ## Language Syntax at a Glance
 
 ### Program Structure
-```edulang
+```ParseX
 program ProgramName
   // Declarations here
   // Statements here
@@ -11,7 +11,7 @@ endprogram
 ```
 
 ### Data Types
-```edulang
+```ParseX
 int x = 42
 float y = 3.14
 bool b = true
@@ -20,21 +20,21 @@ array int arr[10]
 ```
 
 ### Variables
-```edulang
+```ParseX
 int x = 5
 x = 10              // Assignment
 arr[0] = 42         // Array assignment
 ```
 
 ### Functions
-```edulang
+```ParseX
 function add(int a, int b) returns int
   return a + b
 endfunction
 ```
 
 ### Control Flow
-```edulang
+```ParseX
 // If-else
 if x > 5 then
   write "Big"
@@ -49,7 +49,7 @@ endwhile
 ```
 
 ### I/O
-```edulang
+```ParseX
 write x
 write "Hello"
 read x
@@ -58,25 +58,25 @@ read x
 ## Operators
 
 ### Arithmetic: `+`, `-`, `*`, `/`, `%`
-```edulang
+```ParseX
 int result = 2 + 3 * 4  // = 14 (precedence respected)
 ```
 
 ### Comparison: `<`, `>`, `<=`, `>=`, `==`, `!=`
-```edulang
+```ParseX
 if x == 5 then ... endif
 if y > 10 then ... endif
 ```
 
 ### Logical: `and`, `or`, `not`
-```edulang
+```ParseX
 if x > 5 and x < 10 then ... endif
 if not (x == 0) then ... endif
 ```
 
 ## Complete Example
 
-```edulang
+```ParseX
 program Factorial
 
   function fact(int n) returns int
@@ -99,28 +99,28 @@ endprogram
 
 ```bash
 # Compile to C
-edulang input.edu -o output.c
+ParseX input.px -o output.c
 
 # Compile with verbose output
-edulang input.edu -o output.c -v
+ParseX input.px -o output.c -v
 
 # Show help
-edulang -h
+ParseX -h
 ```
 
 ## Compilation Pipeline
 
 ```
-input.edu
-   ↓ (Lexer - tokenization)
+input.px
+   â†“ (Lexer - tokenization)
 tokens
-   ↓ (Parser - syntax analysis)
+   â†“ (Parser - syntax analysis)
 AST
-   ↓ (Semantic analyzer - type checking)
+   â†“ (Semantic analyzer - type checking)
 Validated AST
-   ↓ (Code generator)
+   â†“ (Code generator)
 output.c
-   ↓ (GCC)
+   â†“ (GCC)
 executable
 ```
 
@@ -128,7 +128,7 @@ executable
 
 ## 5-Minute Explanation for Viva
 
-**What is EDULANG?**
+**What is ParseX?**
 An educational compiler that translates a simple programming language to C code, demonstrating all compiler phases.
 
 **Key Phases (45 seconds each):**
@@ -151,14 +151,14 @@ An educational compiler that translates a simple programming language to C code,
 
 **Live Demo (2 minutes):**
 ```bash
-cat > prog.edu << 'EOF'
+cat > prog.px << 'EOF'
 program Test
   int x = 5
   write x
 endprogram
 EOF
 
-./edulang prog.edu -o prog.c
+./ParseX prog.px -o prog.c
 gcc -o prog prog.c
 ./prog  # Output: 5
 ```
@@ -199,7 +199,7 @@ Semantic error: Type mismatch: cannot assign float to int
 ## Symbol Table & Scoping
 
 ### Global Scope
-```edulang
+```ParseX
 int global_var = 10
 
 function myFunc(...) returns int
@@ -208,7 +208,7 @@ endfunction
 ```
 
 ### Function Scope
-```edulang
+```ParseX
 function myFunc() returns void
   int local_var = 5
   // local_var only exists here
@@ -218,7 +218,7 @@ endfunction
 ```
 
 ### Shadowing
-```edulang
+```ParseX
 int x = 5           // Global
 
 function test() returns void
@@ -239,14 +239,14 @@ endfunction
 
 ### Type Compatibility
 ```
-int + int → int
-float + float → float
-int + float → float (int promoted)
+int + int â†’ int
+float + float â†’ float
+int + float â†’ float (int promoted)
 bool: only logical operations
 ```
 
 ### Type Checking Example
-```edulang
+```ParseX
 int x = 5              // OK
 int y = 3.14           // Error: type mismatch
 float z = 5            // OK: implicit promotion
@@ -360,11 +360,11 @@ make all
 # Shows compilation succeeding
 
 # 3. Show example code
-cat examples/fibonacci.edu
+cat examples/fibonacci.px
 
 # 4. Compile with verbose
-./edulang examples/fibonacci.edu -v -o fib.c
-# Shows: Tokens → AST → Semantic checks → C code
+./ParseX examples/fibonacci.px -v -o fib.c
+# Shows: Tokens â†’ AST â†’ Semantic checks â†’ C code
 
 # 5. View generated C
 head -30 fib.c
@@ -379,7 +379,7 @@ gcc -o fib fib.c
 # 8. Show error handling
 echo 'program E
   int x = "string"
-endprogram' | ./edulang - -v
+endprogram' | ./ParseX - -v
 # Shows: Semantic error caught!
 ```
 
@@ -387,7 +387,7 @@ endprogram' | ./edulang - -v
 
 ## File Extensions
 
-- `.edu` - EDULANG source code
+- `.px` - ParseX source code
 - `.c` - Generated C code
 - `.exe` / no extension - Compiled executable
 - `.md` - Documentation (Markdown)
@@ -403,7 +403,7 @@ endprogram' | ./edulang - -v
 make all
 
 # Test with examples
-./edulang examples/hello_world.edu -o hello.c
+./ParseX examples/hello_world.px -o hello.c
 gcc -o hello hello.c
 ./hello
 
@@ -428,12 +428,12 @@ make clean
 
 ## Remember for Viva
 
-✓ You built a complete, working compiler from scratch
-✓ All 4 compiler phases fully implemented
-✓ Clean architecture using design patterns
-✓ Well-documented with 200+ pages
-✓ Ready to explain and demonstrate
-✓ Extensible for future features
+âœ“ You built a complete, working compiler from scratch
+âœ“ All 4 compiler phases fully implemented
+âœ“ Clean architecture using design patterns
+âœ“ Well-documented with 200+ pages
+âœ“ Ready to explain and demonstrate
+âœ“ Extensible for future features
 
 **Be confident. You know this project inside and out!**
 

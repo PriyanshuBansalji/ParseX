@@ -1,21 +1,21 @@
-# EDULANG - Viva Voce Preparation Guide
+# ParseX - Viva Voce Preparation Guide
 
 ## Overview
 
-This guide helps you prepare to explain your EDULANG compiler project during your final viva. It covers key concepts, potential questions, demonstration scripts, and talking points.
+This guide helps you prepare to explain your ParseX compiler project during your final viva. It covers key concepts, potential questions, demonstration scripts, and talking points.
 
 ---
 
 ## Section 1: Project Understanding
 
-### 1.1 What is EDULANG?
+### 1.1 What is ParseX?
 
 **Answer to have ready:**
-> "EDULANG is an educational programming language designed to teach compiler construction. It's a simple, statically-typed language that compiles to C code, clearly demonstrating all major compiler phases: lexical analysis, parsing, semantic analysis, and code generation."
+> "ParseX is an educational programming language designed to teach compiler construction. It's a simple, statically-typed language that compiles to C code, clearly demonstrating all major compiler phases: lexical analysis, parsing, semantic analysis, and code generation."
 
 **Key points to emphasize:**
 - Educational focus (not production-ready)
-- Complete compiler pipeline (tokenization → parsing → semantic analysis → code generation)
+- Complete compiler pipeline (tokenization â†’ parsing â†’ semantic analysis â†’ code generation)
 - Output is readable C code (not assembly or bytecode)
 - Suitable for beginners to learn programming concepts
 
@@ -77,7 +77,7 @@ Output tokens:
 **Algorithm explanation:**
 - **Keyword recognition:** Use hash map for O(1) lookup
 - **Number parsing:** Handle both integers and floats
-- **String handling:** Process escape sequences (\" → ", \n → newline)
+- **String handling:** Process escape sequences (\" â†’ ", \n â†’ newline)
 - **Operator matching:** Single-char and two-char operators (== vs =)
 - **Error handling:** Report invalid characters with line/column
 
@@ -103,8 +103,8 @@ Output tokens:
 **Algorithm: Recursive Descent Parsing**
 
 ```
-Each grammar rule → One function
-Each function → Recursively call other functions
+Each grammar rule â†’ One function
+Each function â†’ Recursively call other functions
 
 Grammar:
   expression = term ( "+" term )*
@@ -134,20 +134,20 @@ Input tokens: `5 + 3 * 2`
 Parsing:
 ```
 parseExpression()
-  → parseLogicalOr()
-    → parseLogicalAnd()
-      → parseEquality()
-        → parseComparison()
-          → parseTerm()
-            → parseFactor() → parsePrimary() → Literal(5)
-            → PLUS token found
-            → parseFactor()
-              → parseTerm()
-                → parseFactor() → parsePrimary() → Literal(3)
-                → MULTIPLY token found
-                → parseFactor() → parsePrimary() → Literal(2)
-                → BinaryExpr(*, 3, 2)
-              → BinaryExpr(+, 5, BinaryExpr(*, 3, 2))
+  â†’ parseLogicalOr()
+    â†’ parseLogicalAnd()
+      â†’ parseEquality()
+        â†’ parseComparison()
+          â†’ parseTerm()
+            â†’ parseFactor() â†’ parsePrimary() â†’ Literal(5)
+            â†’ PLUS token found
+            â†’ parseFactor()
+              â†’ parseTerm()
+                â†’ parseFactor() â†’ parsePrimary() â†’ Literal(3)
+                â†’ MULTIPLY token found
+                â†’ parseFactor() â†’ parsePrimary() â†’ Literal(2)
+                â†’ BinaryExpr(*, 3, 2)
+              â†’ BinaryExpr(+, 5, BinaryExpr(*, 3, 2))
 ```
 
 AST structure:
@@ -182,14 +182,14 @@ AST structure:
 
 ```
 Global Scope
-├─ Variable: x (type=int)
-├─ Variable: y (type=int)
-├─ Function: add (params=int,int, returns=int)
-│
-└─ Function add() Scope
-   ├─ Parameter: a (type=int)
-   ├─ Parameter: b (type=int)
-   └─ Local Variable: result (type=int)
+â”œâ”€ Variable: x (type=int)
+â”œâ”€ Variable: y (type=int)
+â”œâ”€ Function: add (params=int,int, returns=int)
+â”‚
+â””â”€ Function add() Scope
+   â”œâ”€ Parameter: a (type=int)
+   â”œâ”€ Parameter: b (type=int)
+   â””â”€ Local Variable: result (type=int)
 ```
 
 **Checks performed:**
@@ -197,9 +197,9 @@ Global Scope
 1. **Declaration Check:**
    ```
    Variable 'x' used on line 5
-   → Look up 'x' in symbol table
-   → Found? ✓ Continue
-   → Not found? ✗ Error: "Variable 'x' not declared"
+   â†’ Look up 'x' in symbol table
+   â†’ Found? âœ“ Continue
+   â†’ Not found? âœ— Error: "Variable 'x' not declared"
    ```
 
 2. **Type Compatibility:**
@@ -222,7 +222,7 @@ Global Scope
   - A: "We use a stack of scopes. When entering a function, we push a new scope. Variables in that scope shadow outer variables. When exiting, we pop the scope."
 
 - Q: "Why type check at all? Can't we just use C's type system?"
-  - A: "EDULANG is simpler than C. By type-checking ourselves, we catch errors early and give better error messages. Also, we can enforce stricter rules."
+  - A: "ParseX is simpler than C. By type-checking ourselves, we catch errors early and give better error messages. Also, we can enforce stricter rules."
 
 ### Phase 4: Code Generation
 
@@ -251,7 +251,7 @@ codegen.generate(ast);  // Traverses entire tree
 
 **Conversion rules:**
 
-| EDULANG | Generated C |
+| ParseX | Generated C |
 |---------|-------------|
 | `int x` | `int x;` |
 | `write x` | `printf("%d\n", x);` |
@@ -261,8 +261,8 @@ codegen.generate(ast);  // Traverses entire tree
 
 **Example conversion:**
 
-EDULANG:
-```edulang
+ParseX:
+```ParseX
 int x = 5
 write x + 10
 ```
@@ -278,7 +278,7 @@ printf("%d\n", (x + 10));
   - A: "To ensure correct evaluation order regardless of operator precedence. It's safe even if redundant."
 
 - Q: "How do you handle I/O?"
-  - A: "Write → printf, Read → scanf. We include stdio.h and use standard C functions."
+  - A: "Write â†’ printf, Read â†’ scanf. We include stdio.h and use standard C functions."
 
 - Q: "Why use a visitor pattern?"
   - A: "It separates AST structure from code generation logic. We could have multiple visitors (debugger, optimizer, etc.) all working on the same AST."
@@ -293,22 +293,22 @@ Show the inheritance structure:
 
 ```
 Node (abstract base)
-├─ ProgramNode
-├─ VarDeclNode
-├─ FunctionNode
-├─ StatementNode
-│  ├─ AssignmentNode
-│  ├─ IfNode
-│  ├─ WhileNode
-│  ├─ ReturnNode
-│  ├─ WriteNode
-│  └─ ReadNode
-└─ ExprNode
-   ├─ LiteralNode
-   ├─ VariableNode
-   ├─ BinaryExprNode
-   ├─ UnaryExprNode
-   └─ FunctionCallNode
+â”œâ”€ ProgramNode
+â”œâ”€ VarDeclNode
+â”œâ”€ FunctionNode
+â”œâ”€ StatementNode
+â”‚  â”œâ”€ AssignmentNode
+â”‚  â”œâ”€ IfNode
+â”‚  â”œâ”€ WhileNode
+â”‚  â”œâ”€ ReturnNode
+â”‚  â”œâ”€ WriteNode
+â”‚  â””â”€ ReadNode
+â””â”€ ExprNode
+   â”œâ”€ LiteralNode
+   â”œâ”€ VariableNode
+   â”œâ”€ BinaryExprNode
+   â”œâ”€ UnaryExprNode
+   â””â”€ FunctionCallNode
 ```
 
 **Visitor Pattern:**
@@ -322,7 +322,7 @@ Node (abstract base)
 SymbolTable {
   scopes: Stack[
     Scope {
-      symbols: HashMap[name → Symbol]
+      symbols: HashMap[name â†’ Symbol]
     }
   ]
   
@@ -345,7 +345,7 @@ SymbolTable {
 make all
 
 # Verify it works
-./build/edulang examples/hello_world.edu -o hello.c -v
+./build/ParseX examples/hello_world.px -o hello.c -v
 ```
 
 ### Demo Script
@@ -353,12 +353,12 @@ make all
 **Demo 1: Simple Program (5 minutes)**
 
 ```bash
-$ cat examples/hello_world.edu
+$ cat examples/hello_world.px
 program HelloWorld
   write "Hello, World!"
 endprogram
 
-$ ./build/edulang examples/hello_world.edu -o hello.c -v
+$ ./build/ParseX examples/hello_world.px -o hello.c -v
 [1/5] Reading source file...
 [2/5] Lexical analysis...
   Generated X tokens
@@ -399,13 +399,13 @@ Hello, World!
 Modify a program to have a type error:
 
 ```bash
-$ cat > type_error.edu << 'EOF'
+$ cat > type_error.px << 'EOF'
 program TypeTest
   int x = "hello"  // Type mismatch!
 endprogram
 EOF
 
-$ ./build/edulang type_error.edu
+$ ./build/ParseX type_error.px
 Semantic error: Type mismatch in initialization of 'x': 
   cannot assign string to int
 Semantic errors encountered. Compilation failed.
@@ -419,7 +419,7 @@ Semantic errors encountered. Compilation failed.
 **Demo 3: Function (3 minutes)**
 
 ```bash
-$ ./build/edulang examples/fibonacci.edu -o fib.c
+$ ./build/ParseX examples/fibonacci.px -o fib.c
 Compilation successful!
 
 $ cat fib.c  # Show part of generated code
@@ -456,7 +456,7 @@ Leave 3-5 minutes for questions during/after
 
 ### Q2: "How is a compiler different from an interpreter?"
 **Answer:**
-> "A compiler translates the entire program to another form (like executable code or C) before running. An interpreter reads and executes code line-by-line. EDULANG is compiled to C, which is then compiled to machine code."
+> "A compiler translates the entire program to another form (like executable code or C) before running. An interpreter reads and executes code line-by-line. ParseX is compiled to C, which is then compiled to machine code."
 
 ### Q3: "Why do you use recursive descent parsing instead of LL(1) or LR parsing?"
 **Answer:**
@@ -470,7 +470,7 @@ Leave 3-5 minutes for questions during/after
 > - **Semantic Analyzer:** Reports type errors, undeclared variables, etc.
 > - **Code Generator:** Usually succeeds if semantic analysis passed"
 
-### Q5: "Can you extend EDULANG? What features would you add?"
+### Q5: "Can you extend ParseX? What features would you add?"
 **Answer:**
 > "Yes, possible extensions:
 > - Structs for basic data structures
@@ -484,10 +484,10 @@ Leave 3-5 minutes for questions during/after
 ### Q6: "How does type checking work?"
 **Answer:**
 > "During semantic analysis, each expression is assigned a type. When an operation combines two values, we check if the operation is valid for those types:
-> - int + int → int
-> - float + float → float
-> - int + float → float (promotion)
-> - string + string → concatenation
+> - int + int â†’ int
+> - float + float â†’ float
+> - int + float â†’ float (promotion)
+> - string + string â†’ concatenation
 > - bool: only for logical operations
 > 
 > If types don't match, we report an error."
@@ -519,7 +519,7 @@ Leave 3-5 minutes for questions during/after
 
 ### Q10: "What about performance? Isn't interpreted code faster?"
 **Answer:**
-> "Actually, compiled code is usually faster because it's compiled to machine code. EDULANG→C→machine code is faster than interpreting. Also, our focus is on education and clarity, not maximum performance."
+> "Actually, compiled code is usually faster because it's compiled to machine code. ParseXâ†’Câ†’machine code is faster than interpreting. Also, our focus is on education and clarity, not maximum performance."
 
 ### Q11: "How would you handle more complex features like classes?"
 **Answer:**
@@ -531,7 +531,7 @@ Leave 3-5 minutes for questions during/after
 > 
 > This is what C++ compilers do internally."
 
-### Q12: "Can you compile EDULANG to something other than C?"
+### Q12: "Can you compile ParseX to something other than C?"
 **Answer:**
 > "Yes! We could generate:
 > - LLVM IR (intermediate representation)
@@ -576,7 +576,7 @@ Leave 3-5 minutes for questions during/after
 1. **Build and run the compiler** - Make sure you can do it from scratch
 2. **Understand each phase** - Be ready to explain lexer, parser, semantic analyzer, codegen
 3. **Know the AST structure** - Understand node hierarchy and relationships
-4. **Walk through an example** - Practice the hello_world → tokens → AST → C code flow
+4. **Walk through an example** - Practice the hello_world â†’ tokens â†’ AST â†’ C code flow
 5. **Handle questions gracefully** - Don't memorize, explain concepts
 
 ### What to Bring
@@ -589,10 +589,10 @@ Leave 3-5 minutes for questions during/after
 ### How to Present
 
 **Opening Statement:**
-> "I built EDULANG, an educational compiler that translates a simple programming language to C. The project demonstrates all compiler phases and produces readable, compilable C code. It's written in C++ and uses standard design patterns like the visitor pattern for AST traversal."
+> "I built ParseX, an educational compiler that translates a simple programming language to C. The project demonstrates all compiler phases and produces readable, compilable C code. It's written in C++ and uses standard design patterns like the visitor pattern for AST traversal."
 
 **Flow:**
-1. Explain what EDULANG is (1 min)
+1. Explain what ParseX is (1 min)
 2. Show compilation pipeline diagram (1 min)
 3. Explain each phase briefly (5 mins)
 4. Live demo (10 mins)
@@ -619,10 +619,10 @@ Leave 3-5 minutes for questions during/after
 
 ### Data Types
 ```
-int    → int
-float  → float
-bool   → int (0/1)
-string → char*
+int    â†’ int
+float  â†’ float
+bool   â†’ int (0/1)
+string â†’ char*
 ```
 
 ### Key Visitor Methods
@@ -649,7 +649,7 @@ term = factor ((*|/|%) factor)*
 
 - [ ] Compiler builds without errors
 - [ ] Can run examples successfully
-- [ ] Can explain each compiler phase (lexer → parser → semantic → codegen)
+- [ ] Can explain each compiler phase (lexer â†’ parser â†’ semantic â†’ codegen)
 - [ ] Understand AST structure and visitor pattern
 - [ ] Can answer basic compiler questions
 - [ ] Have laptop ready for live demo
@@ -660,15 +660,15 @@ term = factor ((*|/|%) factor)*
 
 ---
 
-## Good Luck! 🎓
+## Good Luck! ðŸŽ“
 
 Remember: You built a working compiler from scratch. That's impressive. Be confident, explain clearly, and enjoy discussing your project!
 
 If asked something you don't know, it's perfectly fine to say: "That's interesting, I didn't explore that area. Here's how I might approach it..."
 
 The examiners want to see:
-- ✓ Understanding of compiler phases
-- ✓ Clean code architecture
-- ✓ Ability to explain technical concepts
-- ✓ Working implementation
-- ✓ Enthusiasm for the project
+- âœ“ Understanding of compiler phases
+- âœ“ Clean code architecture
+- âœ“ Ability to explain technical concepts
+- âœ“ Working implementation
+- âœ“ Enthusiasm for the project

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(Edulang)
+project(ParseX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,19 +16,19 @@ set(SOURCES
 )
 
 # Create executable
-add_executable(edulang ${SOURCES})
+add_executable(ParseX ${SOURCES})
 
 # Include directories
-target_include_directories(edulang PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_include_directories(ParseX PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 # Compiler flags
 if(MSVC)
-    target_compile_options(edulang PRIVATE /W4)
+    target_compile_options(ParseX PRIVATE /W4)
 else()
-    target_compile_options(edulang PRIVATE -Wall -Wextra -pedantic)
+    target_compile_options(ParseX PRIVATE -Wall -Wextra -pedantic)
 endif()
 
 # Output directory
-set_target_properties(edulang PROPERTIES
+set_target_properties(ParseX PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
 )

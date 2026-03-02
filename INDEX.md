@@ -1,8 +1,8 @@
-# EDULANG - Documentation Index & Getting Started
+# ParseX - Documentation Index & Getting Started
 
-Welcome to EDULANG! This is your entry point to understanding the entire project.
+Welcome to ParseX! This is your entry point to understanding the entire project.
 
-## 📖 Start Here
+## ðŸ“– Start Here
 
 ### New to the Project?
 1. **First:** Read this file (you're reading it!)
@@ -29,7 +29,7 @@ Welcome to EDULANG! This is your entry point to understanding the entire project
 
 ---
 
-## 📚 Documentation Overview
+## ðŸ“š Documentation Overview
 
 ### In Root Directory
 
@@ -87,45 +87,45 @@ Welcome to EDULANG! This is your entry point to understanding the entire project
 
 ---
 
-## 🗂️ Source Code Structure
+## ðŸ—‚ï¸ Source Code Structure
 
 ```
 src/
-├── token.h              # Token definitions (250 lines)
-│                        # Learn: What is a token?
-│
-├── lexer.h / lexer.cpp (400 lines)
-│                        # Learn: Tokenization algorithm
-│                        # Study: makeNumber(), makeString()
-│
-├── parser.h / parser.cpp (600 lines)
-│                        # Learn: Recursive descent parsing
-│                        # Study: Expression precedence
-│
-├── ast.h / ast.cpp     (400 lines)
-│                        # Learn: AST node structure
-│                        # Study: Visitor pattern
-│
-├── symbol_table.h / symbol_table.cpp (150 lines)
-│                        # Learn: Symbol table, scoping
-│                        # Study: Scope stack
-│
-├── semantic_analyzer.h / semantic_analyzer.cpp (600 lines)
-│                        # Learn: Type checking
-│                        # Study: visit() methods
-│
-├── code_generator.h / code_generator.cpp (450 lines)
-│                        # Learn: Code generation
-│                        # Study: getCType(), formatting
-│
-└── main.cpp            (200 lines)
+â”œâ”€â”€ token.h              # Token definitions (250 lines)
+â”‚                        # Learn: What is a token?
+â”‚
+â”œâ”€â”€ lexer.h / lexer.cpp (400 lines)
+â”‚                        # Learn: Tokenization algorithm
+â”‚                        # Study: makeNumber(), makeString()
+â”‚
+â”œâ”€â”€ parser.h / parser.cpp (600 lines)
+â”‚                        # Learn: Recursive descent parsing
+â”‚                        # Study: Expression precedence
+â”‚
+â”œâ”€â”€ ast.h / ast.cpp     (400 lines)
+â”‚                        # Learn: AST node structure
+â”‚                        # Study: Visitor pattern
+â”‚
+â”œâ”€â”€ symbol_table.h / symbol_table.cpp (150 lines)
+â”‚                        # Learn: Symbol table, scoping
+â”‚                        # Study: Scope stack
+â”‚
+â”œâ”€â”€ semantic_analyzer.h / semantic_analyzer.cpp (600 lines)
+â”‚                        # Learn: Type checking
+â”‚                        # Study: visit() methods
+â”‚
+â”œâ”€â”€ code_generator.h / code_generator.cpp (450 lines)
+â”‚                        # Learn: Code generation
+â”‚                        # Study: getCType(), formatting
+â”‚
+â””â”€â”€ main.cpp            (200 lines)
                          # Learn: Compiler entry point
                          # Study: Pipeline orchestration
 ```
 
 ---
 
-## 📋 Reading Plan by Goal
+## ðŸ“‹ Reading Plan by Goal
 
 ### Goal: Get It Working (1 hour)
 1. [README.md](README.md) - Building and running (15 mins)
@@ -154,9 +154,9 @@ src/
 
 ---
 
-## 🎯 Key Sections by Topic
+## ðŸŽ¯ Key Sections by Topic
 
-### "What is EDULANG?"
+### "What is ParseX?"
 - [LANGUAGE_DESIGN.md](LANGUAGE_DESIGN.md) Section 1
 - [README.md](README.md) Language Overview
 
@@ -190,14 +190,14 @@ src/
 
 ---
 
-## 🚀 Quick Commands
+## ðŸš€ Quick Commands
 
 ```bash
 # Build
 make all                    # Build compiler
 
 # Run
-./build/edulang examples/hello_world.edu -o hello.c -v
+./build/ParseX examples/hello_world.px -o hello.c -v
 
 # Verify
 gcc -o hello hello.c
@@ -207,12 +207,12 @@ gcc -o hello hello.c
 make clean
 
 # See all examples
-ls -la examples/*.edu
+ls -la examples/*.px
 ```
 
 ---
 
-## ❓ Frequently Asked Questions
+## â“ Frequently Asked Questions
 
 **Q: Where do I start?**
 A: Read README.md (15 mins), then build and run (30 mins).
@@ -240,7 +240,7 @@ A: Check VIVA_GUIDE.md for common questions, or study the relevant source file.
 
 ---
 
-## 📖 Documentation Quality Metrics
+## ðŸ“– Documentation Quality Metrics
 
 | Document | Pages | Topics | Depth | Read Time |
 |----------|-------|--------|-------|-----------|
@@ -255,7 +255,7 @@ A: Check VIVA_GUIDE.md for common questions, or study the relevant source file.
 
 ---
 
-## ✅ Pre-Viva Checklist
+## âœ… Pre-Viva Checklist
 
 - [ ] Code builds without errors: `make all`
 - [ ] Examples compile successfully
@@ -272,7 +272,7 @@ A: Check VIVA_GUIDE.md for common questions, or study the relevant source file.
 
 ---
 
-## 🎓 Learning Path
+## ðŸŽ“ Learning Path
 
 ### Week 1: Understanding
 - Day 1: README.md + Build project
@@ -288,7 +288,7 @@ A: Check VIVA_GUIDE.md for common questions, or study the relevant source file.
 
 ---
 
-## 📞 Getting Help
+## ðŸ“ž Getting Help
 
 **For building issues:** See README.md troubleshooting
 **For language syntax:** See QUICK_REFERENCE.md or examples/
@@ -299,23 +299,23 @@ A: Check VIVA_GUIDE.md for common questions, or study the relevant source file.
 
 ---
 
-## 🌟 Project Highlights
+## ðŸŒŸ Project Highlights
 
-✨ **Complete:** Full compiler from scratch
-✨ **Working:** Actually compiles and runs programs
-✨ **Documented:** 190+ pages of docs
-✨ **Educational:** Perfect for learning
-✨ **Professional:** Production-quality code
-✨ **Extensible:** Easy to add features
-✨ **Well-architected:** Design patterns used correctly
+âœ¨ **Complete:** Full compiler from scratch
+âœ¨ **Working:** Actually compiles and runs programs
+âœ¨ **Documented:** 190+ pages of docs
+âœ¨ **Educational:** Perfect for learning
+âœ¨ **Professional:** Production-quality code
+âœ¨ **Extensible:** Easy to add features
+âœ¨ **Well-architected:** Design patterns used correctly
 
 ---
 
-## 🎯 Next Steps
+## ðŸŽ¯ Next Steps
 
 1. **Right now:** Read README.md
 2. **Then:** Build the project (`make all`)
-3. **Next:** Run examples (`./edulang examples/hello_world.edu -o hello.c`)
+3. **Next:** Run examples (`./ParseX examples/hello_world.px -o hello.c`)
 4. **Later:** Read LANGUAGE_DESIGN.md
 5. **Finally:** Prepare viva with VIVA_GUIDE.md
 
@@ -326,6 +326,6 @@ A: Check VIVA_GUIDE.md for common questions, or study the relevant source file.
 ---
 
 *Documentation Index v1.0*
-*Project: EDULANG - Educational Programming Language Compiler*
+*Project: ParseX - Educational Programming Language Compiler*
 *Status: Complete and production-ready*
 *Last updated: January 2026*

@@ -1,0 +1,15 @@
+program check
+int a = 5
+float b = 5.5
+int ch = 0
+
+if a < b then
+    while ch != a do
+        write ch
+        ch = ch + 1
+    endwhile
+else
+    write "b is larger"
+endif
+
+endprogram

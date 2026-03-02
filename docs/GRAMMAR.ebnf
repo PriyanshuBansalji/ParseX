@@ -1,9 +1,9 @@
-# EDULANG Formal Grammar (EBNF)
+# ParseX Formal Grammar (EBNF)
 
 ## Complete Grammar in Extended Backus-Naur Form
 
 ```ebnf
-(* EDULANG - Educational Programming Language Grammar *)
+(* ParseX - Educational Programming Language Grammar *)
 (* This file specifies the complete grammar in EBNF notation *)
 
 (* ========================================================================= *)
@@ -212,9 +212,9 @@ Higher precedence operators bind tighter (are evaluated first).
 Expression: `2 + 3 * 4 == 14`
 
 Parse order:
-1. `3 * 4` → 12 (higher precedence)
-2. `2 + 12` → 14 (next precedence)
-3. `14 == 14` → true (lowest precedence)
+1. `3 * 4` â†’ 12 (higher precedence)
+2. `2 + 12` â†’ 14 (next precedence)
+3. `14 == 14` â†’ true (lowest precedence)
 
 Tree:
 ```
@@ -233,7 +233,7 @@ Tree:
 
 ### Example 1: Function with Recursion
 
-```edulang
+```ParseX
 program Factorial
 
   function factorial(int n) returns int
@@ -254,7 +254,7 @@ endprogram
 
 ### Example 2: Loops and Arrays
 
-```edulang
+```ParseX
 program ArrayOperations
 
   array int data[3]
@@ -277,7 +277,7 @@ endprogram
 
 ### Example 3: Type Conversions
 
-```edulang
+```ParseX
 program TypeDemo
 
   int x = 5
@@ -294,28 +294,28 @@ endprogram
 ## Grammar Features
 
 ### What's Supported
-- ✓ Variables of all basic types
-- ✓ Arrays (fixed-size)
-- ✓ Functions (with parameters and return types)
-- ✓ Control flow (if-else, while)
-- ✓ All arithmetic operators
-- ✓ All comparison operators
-- ✓ Logical operators (and, or, not)
-- ✓ Comments (//)
-- ✓ Type promotion (int → float)
+- âœ“ Variables of all basic types
+- âœ“ Arrays (fixed-size)
+- âœ“ Functions (with parameters and return types)
+- âœ“ Control flow (if-else, while)
+- âœ“ All arithmetic operators
+- âœ“ All comparison operators
+- âœ“ Logical operators (and, or, not)
+- âœ“ Comments (//)
+- âœ“ Type promotion (int â†’ float)
 
 ### What's NOT Supported
-- ✗ Classes or objects
-- ✗ Pointers or references
-- ✗ Dynamic allocation (new, malloc)
-- ✗ Structs or unions
-- ✗ Enumerations
-- ✗ For loops (only while)
-- ✗ Switch statements
-- ✗ Do-while loops
-- ✗ Try-catch or exceptions
-- ✗ Generics or templates
-- ✗ Namespaces
+- âœ— Classes or objects
+- âœ— Pointers or references
+- âœ— Dynamic allocation (new, malloc)
+- âœ— Structs or unions
+- âœ— Enumerations
+- âœ— For loops (only while)
+- âœ— Switch statements
+- âœ— Do-while loops
+- âœ— Try-catch or exceptions
+- âœ— Generics or templates
+- âœ— Namespaces
 
 These could be added in future extensions!
 
@@ -327,14 +327,14 @@ Show how a simple program derives from the grammar:
 
 ```
 program 
-  → "program" IDENTIFIER declarations statements "endprogram"
-  → "program" "HelloWorld" declarations statements "endprogram"
-  → "program" "HelloWorld" [] statements "endprogram"
-  → "program" "HelloWorld" [] statement* "endprogram"
-  → "program" "HelloWorld" [] write_statement "endprogram"
-  → "program" "HelloWorld" [] "write" expression "endprogram"
-  → "program" "HelloWorld" [] "write" STRING "endprogram"
-  → "program" "HelloWorld" [] "write" "\"Hello, World!\"" "endprogram"
+  â†’ "program" IDENTIFIER declarations statements "endprogram"
+  â†’ "program" "HelloWorld" declarations statements "endprogram"
+  â†’ "program" "HelloWorld" [] statements "endprogram"
+  â†’ "program" "HelloWorld" [] statement* "endprogram"
+  â†’ "program" "HelloWorld" [] write_statement "endprogram"
+  â†’ "program" "HelloWorld" [] "write" expression "endprogram"
+  â†’ "program" "HelloWorld" [] "write" STRING "endprogram"
+  â†’ "program" "HelloWorld" [] "write" "\"Hello, World!\"" "endprogram"
 
 Result: program HelloWorld write "Hello, World!" endprogram
 ```
@@ -348,7 +348,7 @@ This is the same grammar in traditional context-free notation (for reference):
 ```
 <program> ::= program <identifier> <declarations> <statements> endprogram
 
-<declarations> ::= <declaration> <declarations> | ε
+<declarations> ::= <declaration> <declarations> | Îµ
 
 <declaration> ::= <type> <identifier> 
                 | <type> <identifier> = <expression>
@@ -361,7 +361,7 @@ This is the same grammar in traditional context-free notation (for reference):
 
 <type> ::= int | float | bool | string
 
-<statements> ::= <statement> <statements> | ε
+<statements> ::= <statement> <statements> | Îµ
 
 <statement> ::= <assignment>
               | <if_statement>
@@ -421,7 +421,7 @@ This is the same grammar in traditional context-free notation (for reference):
             | <identifier> ( <arg_list> )
             | ( <expression> )
 
-<arg_list> ::= <expression> | <expression> , <arg_list> | ε
+<arg_list> ::= <expression> | <expression> , <arg_list> | Îµ
 
 <identifier> ::= <letter> | <identifier> <alphanumeric> | <identifier> _
 

@@ -7,7 +7,7 @@
 #include <cctype>
 
 /**
- * Lexer - Tokenizes EDULANG source code
+ * Lexer - Tokenizes ParseX source code
  * 
  * The lexer reads input character by character and produces a stream of tokens.
  * It handles:

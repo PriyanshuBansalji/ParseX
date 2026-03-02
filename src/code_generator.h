@@ -21,10 +21,12 @@ private:
     std::stringstream globalVars;     // Global variable declarations
     std::stringstream functionDefs;   // Function definitions
     std::stringstream mainCode;       // Main function body
+    std::stringstream* currentStream; // Pointer to the current output stream
     
     std::string currentIndent;        // Current indentation level
     int indentLevel;
     bool inFunction;
+    bool inMain;
     std::set<std::string> declaredGlobals;
 
 public:
@@ -61,7 +63,7 @@ private:
     void dedent();
     std::string getIndent();
     
-    std::string getCType(const std::string& edulangType);
+    std::string getCType(const std::string& ParseXType);
     std::string getFormatSpecifier(const std::string& type);
     
     // For building expressions

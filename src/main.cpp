@@ -39,8 +39,8 @@ bool writeFile(const std::string& filename, const std::string& content) {
  * Print usage information
  */
 void printUsage(const char* programName) {
-    std::cout << "EDULANG Compiler\n\n";
-    std::cout << "Usage: " << programName << " <input.edu> [-o output.c]\n\n";
+    std::cout << "ParseX Compiler\n\n";
+    std::cout << "Usage: " << programName << " <input.px> [-o output.c]\n\n";
     std::cout << "Options:\n";
     std::cout << "  -o FILE   Output C file (default: a.c)\n";
     std::cout << "  -v        Verbose output\n";

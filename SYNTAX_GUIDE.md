@@ -1,22 +1,22 @@
-# EDULANG - Complete Syntax Guide
+# ParseX - Complete Syntax Guide
 
 ## Overview
-EDULANG is a beginner-friendly compiled programming language designed for educational purposes. This guide covers all syntax and language features.
+ParseX is a beginner-friendly compiled programming language designed for educational purposes. This guide covers all syntax and language features.
 
 ---
 
 ## 1. Program Structure
 
-Every EDULANG program must have this basic structure:
+Every ParseX program must have this basic structure:
 
-```edulang
+```ParseX
 program ProgramName
     // declarations and statements here
 endprogram
 ```
 
 **Example:**
-```edulang
+```ParseX
 program HelloWorld
     write "Hello, World!"
 endprogram
@@ -26,7 +26,7 @@ endprogram
 
 ## 2. Data Types
 
-EDULANG supports 4 basic data types:
+ParseX supports 4 basic data types:
 
 | Type | Description | Example |
 |------|-------------|---------|
@@ -40,7 +40,7 @@ EDULANG supports 4 basic data types:
 ## 3. Variable Declaration
 
 ### Declare without initialization:
-```edulang
+```ParseX
 int x
 float price
 bool isActive
@@ -48,7 +48,7 @@ string name
 ```
 
 ### Declare with initialization:
-```edulang
+```ParseX
 int age = 25
 float pi = 3.14
 bool isValid = true
@@ -65,30 +65,42 @@ string greeting = "Hello"
 ## 4. Arrays
 
 ### Declare an array:
-```edulang
+```ParseX
 array int numbers[5]      // Array of 5 integers
 array float scores[10]    // Array of 10 floats
 array string names[3]     // Array of 3 strings
 ```
 
-### Access array elements:
-```edulang
+### Initialize array elements:
+```ParseX
+array int numbers[3]
 numbers[0] = 10      // Set first element
 numbers[1] = 20      // Set second element
+numbers[2] = 30      // Set third element
+```
+
+### Access array elements:
+```ParseX
 write numbers[0]     // Print first element
+int sum = numbers[0] + numbers[1]
 ```
 
 **Rules:**
+- Array must be declared before use
 - Array index starts at 0
-- Size must be a positive integer
+- Size must be a positive integer constant (not a variable)
 - Cannot change array size after declaration
+- Array access: `arrayName[index]`
+- All elements initialized to 0 (int), 0.0 (float), "" (string), false (bool)
+- **Arrays cannot be passed as function parameters** - pass individual elements or use global arrays instead
+- Arrays can be used in loops to process multiple values
 
 ---
 
 ## 5. Operators
 
 ### Arithmetic Operators:
-```edulang
+```ParseX
 +     // Addition:      5 + 3 = 8
 -     // Subtraction:   5 - 3 = 2
 *     // Multiplication: 5 * 3 = 15
@@ -97,7 +109,7 @@ write numbers[0]     // Print first element
 ```
 
 ### Comparison Operators:
-```edulang
+```ParseX
 ==    // Equal to:         5 == 5 (true)
 !=    // Not equal:        5 != 3 (true)
 <     // Less than:        3 < 5 (true)
@@ -107,14 +119,14 @@ write numbers[0]     // Print first element
 ```
 
 ### Logical Operators:
-```edulang
+```ParseX
 and   // Logical AND:   true and true (true)
 or    // Logical OR:    true or false (true)
 not   // Logical NOT:   not false (true)
 ```
 
 ### Assignment Operator:
-```edulang
+```ParseX
 =     // Assignment:    x = 10
 ```
 
@@ -124,7 +136,7 @@ not   // Logical NOT:   not false (true)
 
 ### If-Then-Else Statement:
 
-```edulang
+```ParseX
 if condition then
     // statements if condition is true
 else
@@ -133,7 +145,7 @@ endif
 ```
 
 **Example:**
-```edulang
+```ParseX
 int age = 18
 if age >= 18 then
     write "You are an adult"
@@ -149,14 +161,14 @@ endif
 
 ### While Loop:
 
-```edulang
+```ParseX
 while condition do
     // statements to repeat
 endwhile
 ```
 
 **Example:**
-```edulang
+```ParseX
 int i = 1
 while i <= 5 do
     write i
@@ -184,7 +196,7 @@ endwhile
 
 ### Function Declaration:
 
-```edulang
+```ParseX
 function functionName(type param1, type param2) returns returnType
     // function body
     return value
@@ -192,7 +204,7 @@ endfunction
 ```
 
 **Example - Simple Function:**
-```edulang
+```ParseX
 function add(int a, int b) returns int
     int result = a + b
     return result
@@ -200,22 +212,41 @@ endfunction
 ```
 
 **Example - Function with no parameters:**
-```edulang
+```ParseX
 function greet() returns string
     return "Hello"
 endfunction
 ```
 
 **Example - Function with void return:**
-```edulang
+```ParseX
 function printNumber(int x) returns void
     write x
 endfunction
 ```
 
+**Supported Parameter Types:**
+```ParseX
+function process(int x) returns int          // int parameter
+    return x * 2
+endfunction
+
+function calculate(float a, float b) returns float  // float parameters
+    return a + b
+endfunction
+
+function check(bool flag) returns string     // bool parameter
+    if flag then
+        return "true"
+    else
+        return "false"
+    endif
+endfunction
+```
+
 ### Calling a Function:
 
-```edulang
+```ParseX
 int sum = add(5, 3)         // sum = 8
 string msg = greet()        // msg = "Hello"
 printNumber(42)             // prints 42
@@ -224,9 +255,13 @@ printNumber(42)             // prints 42
 **Rules:**
 - Function must be declared before program statements use it
 - Parameters are optional
+- Supported parameter types: `int`, `float`, `bool`, `string`
+- **Arrays cannot be passed as function parameters**
 - `returns` keyword specifies return type
+- Supported return types: `int`, `float`, `bool`, `string`, `void`
 - Must end with `endfunction`
 - `return` statement sends value back to caller
+- Functions declared at top level before main program code
 
 ---
 
@@ -234,12 +269,12 @@ printNumber(42)             // prints 42
 
 ### Write Statement (Print):
 
-```edulang
+```ParseX
 write expression
 ```
 
 **Examples:**
-```edulang
+```ParseX
 write 42                    // Prints: 42
 write "Hello, World!"       // Prints: Hello, World!
 int x = 10
@@ -255,12 +290,12 @@ write x + 5                 // Prints: 15
 
 ### Read Statement (Input):
 
-```edulang
+```ParseX
 read variableName
 ```
 
 **Example:**
-```edulang
+```ParseX
 int age
 read age               // Waits for user input
 write age              // Prints what user entered
@@ -277,7 +312,7 @@ write age              // Prints what user entered
 
 ### Single-line Comments:
 
-```edulang
+```ParseX
 // This is a comment
 int x = 5  // This is also a comment
 ```
@@ -291,21 +326,31 @@ int x = 5  // This is also a comment
 
 ## 10. Type Conversion
 
-EDULANG supports automatic type promotion:
+ParseX supports automatic type promotion (implicit conversion):
 
-```edulang
+```ParseX
 int a = 5
 float b = 2.5
 float result = a + b      // int automatically converts to float
                           // result = 7.5
 ```
 
+**Promotion Rules:**
+- `int` → `float` (automatic)
+- `int` → `bool` (0 = false, non-zero = true)
+- No automatic string conversions
+
+**Type Compatibility:**
+- Variable assignment must match declared type or be promotable
+- Function parameters must match declared types
+- Function return type must match the returned expression type
+
 ---
 
 ## 11. Complete Examples
 
 ### Example 1: Simple Program
-```edulang
+```ParseX
 program SimpleProgram
     int x = 10
     int y = 20
@@ -319,7 +364,7 @@ endprogram
 ---
 
 ### Example 2: Using Loops
-```edulang
+```ParseX
 program CountUp
     int i = 1
     while i <= 5 do
@@ -341,7 +386,7 @@ endprogram
 ---
 
 ### Example 3: Using Arrays
-```edulang
+```ParseX
 program ArrayExample
     array int numbers[3]
     numbers[0] = 10
@@ -364,7 +409,7 @@ endprogram
 ---
 
 ### Example 4: Using Conditionals
-```edulang
+```ParseX
 program ConditionalExample
     int score = 85
     
@@ -385,7 +430,7 @@ endprogram
 ---
 
 ### Example 5: Using Functions
-```edulang
+```ParseX
 program FunctionExample
     
     function square(int x) returns int
@@ -447,6 +492,28 @@ endprogram
 | `Unexpected token` | Syntax error | Check spelling and structure |
 | `Expected 'do'` | While missing `do` | Write: `while condition do` |
 | `Expected 'then'` | If missing `then` | Write: `if condition then` |
+| `Array type in parameters` | Passing array to function | Use only scalar types (int, float, bool, string) |
+| `Undeclared function` | Calling function before declaration | Declare function before calling it |
+
+---
+
+## 13a. Known Limitations
+
+ParseX currently has the following limitations:
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| Array parameters | ❌ Not supported | Cannot pass arrays to functions |
+| Multidimensional arrays | ❌ Not supported | Only 1D arrays are supported |
+| Array initialization | ❌ Not directly supported | Set element values individually |
+| For loops | ❌ Not supported | Use while loops instead |
+| Do-while loops | ❌ Not supported | Use while loops instead |
+| Switch statements | ❌ Not supported | Use if-else instead |
+| User-defined types | ❌ Not supported | Use basic types only |
+| Global variables | ⚠️ Limited | Declare at program level |
+| String operations | ⚠️ Basic only | Concatenation not directly supported |
+| Multiple return values | ❌ Not supported | Functions return single value |
+| Recursive functions | ⚠️ Possible but limited | Test carefully |
 
 ---
 
@@ -457,50 +524,115 @@ endprogram
 - Comment complex logic
 - Declare variables before using them
 - Close all blocks: `endif`, `endwhile`, `endfunction`, `endprogram`
+- Declare functions before calling them
+- Use while loops for iteration
+- Test with the `-v` flag to see detailed compilation output
 
 ❌ **DON'T:**
 - Forget `endprogram` at the end
-- Use spaces in variable names
+- Use spaces in variable names (use camelCase or snake_case)
 - Mix up `=` (assignment) with `==` (comparison)
 - Access array index out of bounds
+- Pass arrays as function parameters
+- Try to modify array sizes at runtime
+- Declare variables after they're used
+- Mix data types without understanding promotion rules
 
 ---
 
 ## 15. Compilation & Running
 
-### Step 1: Create `.edu` file
-```edulang
+### Step 1: Create `.px` file
+```ParseX
 program MyProgram
     write "Hello"
 endprogram
 ```
 
-### Step 2: Compile to C
+### Step 2: Compile ParseX to C
 ```bash
-.\build\edulang myprogram.edu -o myprogram.c
+.\build\ParseX myprogram.px -o myprogram.c -v
 ```
 
-### Step 3: Compile C to executable
+**Compilation flags:**
+- No flags: Basic compilation
+- `-v`: Verbose output (shows tokens, AST, semantic analysis)
+- `-o filename`: Specify output C file name
+
+### Step 3: Check for compilation errors
+If the compiler fails:
+- Check syntax against SYNTAX_GUIDE.md
+- Verify all blocks are properly closed (endif, endwhile, endfunction, endprogram)
+- Ensure variables are declared before use
+- Check function declarations are before use
+
+### Step 4: Compile generated C code
 ```bash
 gcc -o myprogram myprogram.c -lm
 ```
 
-### Step 4: Run
+The `-lm` flag links the math library (required by ParseX).
+
+### Step 5: Run the executable
+Windows:
 ```bash
 .\myprogram.exe
 ```
 
+Linux/Mac:
+```bash
+./myprogram
+```
+
+### Example Complete Workflow:
+```bash
+# Create a program
+echo 'program test' > test.px
+echo 'write "Hello"' >> test.px
+echo 'endprogram' >> test.px
+
+# Compile to C
+.\build\ParseX test.px -o test.c
+
+# Compile C to executable
+gcc -o test test.c -lm
+
+# Run it
+.\test.exe
+```
+
 ---
 
-## Summary
+## 16. Summary
 
-EDULANG provides a simple, clean syntax for learning programming fundamentals:
-- 4 data types (int, float, bool, string)
-- Variables and arrays
-- Operators (arithmetic, comparison, logical)
-- Control flow (if-else, while loops)
-- Functions with parameters and return types
-- Input/output operations
-- Comments for documentation
+ParseX is a beginner-friendly, educational programming language with the following features:
 
-This guide covers all EDULANG syntax. Happy coding! 🎉
+**Supported:**
+- ✅ 4 data types: int, float, bool, string
+- ✅ Variables with optional initialization
+- ✅ 1D arrays with static sizes
+- ✅ Arithmetic, comparison, and logical operators
+- ✅ If-then-else conditional statements
+- ✅ While loops
+- ✅ Functions with parameters and return types
+- ✅ Input/output (read/write statements)
+- ✅ Single-line comments
+- ✅ Automatic type promotion (int → float)
+
+**Not Supported:**
+- ❌ Multi-dimensional arrays
+- ❌ Arrays as function parameters
+- ❌ For loops, do-while loops, switch statements
+- ❌ User-defined types/structures
+- ❌ Direct string concatenation
+- ❌ Recursive functions (use with caution)
+
+**To Get Started:**
+1. Write a `.px` file with proper syntax
+2. Compile to C: `ParseX program.px -o program.c`
+3. Compile C: `gcc -o program program.c -lm`
+4. Run: `./program`
+
+See examples in the `examples/` directory for working programs.
+
+Happy coding! 🎉

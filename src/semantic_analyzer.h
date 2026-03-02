@@ -62,7 +62,7 @@ public:
 
 private:
     /**
-     * Get the C type name for EDULANG types
+     * Get the C type name for ParseX types
      */
     static std::string getCType(const std::string& type);
 

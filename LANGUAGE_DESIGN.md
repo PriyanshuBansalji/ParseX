@@ -1,4 +1,4 @@
-# EDULANG - Educational Programming Language
+# ParseX - Educational Programming Language
 
 ## Language Design & Compiler Architecture Document
 
@@ -6,7 +6,7 @@
 
 ## 1. Language Overview & Philosophy
 
-### Name: **EDULANG**
+### Name: **ParseX**
 - **Tagline:** "Your First Step to Understanding Compilers"
 - **Purpose:** Educational language designed to teach compiler construction while being usable for simple programs
 - **Target Users:** Final-year Computer Science students, beginners learning compiler design
@@ -15,7 +15,7 @@
 ### Philosophy
 - **Simplicity First:** Minimal syntax, no complex features (no OOP, no pointers, no templates)
 - **Clarity Over Performance:** Code generation prioritizes readability, not optimization
-- **Every Phase Visible:** Clear demonstration of lexical analysis → parsing → semantic analysis → code generation
+- **Every Phase Visible:** Clear demonstration of lexical analysis â†’ parsing â†’ semantic analysis â†’ code generation
 - **Self-Explanatory:** Generated C code should be easy to understand
 
 ---
@@ -23,7 +23,7 @@
 ## 2. Syntax Examples
 
 ### 2.1 Hello World
-```edulang
+```ParseX
 program HelloWorld
   write "Hello, World!"
 endprogram
@@ -40,7 +40,7 @@ int main() {
 ```
 
 ### 2.2 Variables & Arithmetic
-```edulang
+```ParseX
 program Calculator
   int x = 5
   int y = 10
@@ -50,7 +50,7 @@ endprogram
 ```
 
 ### 2.3 Conditional (if-else)
-```edulang
+```ParseX
 program CheckNumber
   int num = 7
   
@@ -64,7 +64,7 @@ endprogram
 ```
 
 ### 2.4 Loop (while)
-```edulang
+```ParseX
 program CountToTen
   int i = 1
   
@@ -77,7 +77,7 @@ endprogram
 ```
 
 ### 2.5 Functions
-```edulang
+```ParseX
 program FunctionExample
   
   function add(int a, int b) returns int
@@ -91,7 +91,7 @@ endprogram
 ```
 
 ### 2.6 Arrays
-```edulang
+```ParseX
 program ArrayExample
   
   array int numbers[5]
@@ -189,7 +189,7 @@ struct Token {
 ## 4. Grammar Rules (EBNF)
 
 ```ebnf
-(* EDULANG Grammar in EBNF *)
+(* ParseX Grammar in EBNF *)
 
 program              = "program" IDENTIFIER declarations statements "endprogram" ;
 
@@ -256,57 +256,57 @@ primary              = INTEGER
 ## 5. Compiler Architecture (Textual)
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                     SOURCE CODE (.edu)                      │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-                         ▼
-        ┌────────────────────────────────┐
-        │    LEXICAL ANALYSIS (Lexer)    │
-        │    Tokenization Logic          │
-        │  - Scan character by character │
-        │  - Create Token objects        │
-        │  - Track line/column numbers   │
-        └────────────────────────────────┘
-                         │
-                         ▼ [Token Stream]
-        ┌────────────────────────────────┐
-        │   PARSING (Syntax Analyzer)    │
-        │   Recursive Descent Parser     │
-        │  - Match tokens against grammar│
-        │  - Build AST                   │
-        │  - Report syntax errors        │
-        └────────────────────────────────┘
-                         │
-                         ▼ [Abstract Syntax Tree]
-        ┌────────────────────────────────┐
-        │ SEMANTIC ANALYSIS (Analyzer)   │
-        │  - Build symbol table          │
-        │  - Type checking               │
-        │  - Check variable scope        │
-        │  - Validate function calls     │
-        └────────────────────────────────┘
-                         │
-                         ▼ [Annotated AST]
-        ┌────────────────────────────────┐
-        │   CODE GENERATION (Codegen)    │
-        │  - Tree traversal              │
-        │  - Generate C code strings     │
-        │  - Handle variable allocation  │
-        │  - Manage function translation │
-        └────────────────────────────────┘
-                         │
-                         ▼ [C Source Code]
-        ┌────────────────────────────────┐
-        │   EXTERNAL C COMPILER (GCC)    │
-        │  - gcc -o output generated.c   │
-        │  - Link standard library       │
-        └────────────────────────────────┘
-                         │
-                         ▼
-        ┌────────────────────────────────┐
-        │   EXECUTABLE PROGRAM (.exe)    │
-        └────────────────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                     SOURCE CODE (.px)                      â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                         â”‚
+                         â–¼
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚    LEXICAL ANALYSIS (Lexer)    â”‚
+        â”‚    Tokenization Logic          â”‚
+        â”‚  - Scan character by character â”‚
+        â”‚  - Create Token objects        â”‚
+        â”‚  - Track line/column numbers   â”‚
+        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                         â”‚
+                         â–¼ [Token Stream]
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚   PARSING (Syntax Analyzer)    â”‚
+        â”‚   Recursive Descent Parser     â”‚
+        â”‚  - Match tokens against grammarâ”‚
+        â”‚  - Build AST                   â”‚
+        â”‚  - Report syntax errors        â”‚
+        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                         â”‚
+                         â–¼ [Abstract Syntax Tree]
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚ SEMANTIC ANALYSIS (Analyzer)   â”‚
+        â”‚  - Build symbol table          â”‚
+        â”‚  - Type checking               â”‚
+        â”‚  - Check variable scope        â”‚
+        â”‚  - Validate function calls     â”‚
+        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                         â”‚
+                         â–¼ [Annotated AST]
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚   CODE GENERATION (Codegen)    â”‚
+        â”‚  - Tree traversal              â”‚
+        â”‚  - Generate C code strings     â”‚
+        â”‚  - Handle variable allocation  â”‚
+        â”‚  - Manage function translation â”‚
+        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                         â”‚
+                         â–¼ [C Source Code]
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚   EXTERNAL C COMPILER (GCC)    â”‚
+        â”‚  - gcc -o output generated.c   â”‚
+        â”‚  - Link standard library       â”‚
+        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                         â”‚
+                         â–¼
+        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+        â”‚   EXECUTABLE PROGRAM (.exe)    â”‚
+        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ---
@@ -426,14 +426,14 @@ private:
 ### 7.3 Example Parse Tree
 ```
 Program "Example"
-├─ VarDecl: int x = 5
-│  └─ BinaryExpr: 5
-├─ VarDecl: int y = 10
-│  └─ BinaryExpr: 10
-└─ WriteStmt
-   └─ BinaryExpr: x + y
-      ├─ VarRef: x
-      └─ VarRef: y
+â”œâ”€ VarDecl: int x = 5
+â”‚  â””â”€ BinaryExpr: 5
+â”œâ”€ VarDecl: int y = 10
+â”‚  â””â”€ BinaryExpr: 10
+â””â”€ WriteStmt
+   â””â”€ BinaryExpr: x + y
+      â”œâ”€ VarRef: x
+      â””â”€ VarRef: y
 ```
 
 ---
@@ -612,9 +612,9 @@ Supported Types:
   - array (fixed-size collection)
 
 Type Compatibility Rules:
-  - int + int → int
-  - float + float → float
-  - int + float → float (promotion)
+  - int + int â†’ int
+  - float + float â†’ float
+  - int + float â†’ float (promotion)
   - bool: only logical operations
   - string: only concatenation (+)
   - array: type must match elements
@@ -655,7 +655,7 @@ Line 25: Cannot assign float to int variable 'count'
 ## 10. Intermediate Representation (IR)
 
 ### 10.1 Simple IR Format
-While some compilers use intermediate representations, EDULANG uses the AST directly with type annotations as the IR.
+While some compilers use intermediate representations, ParseX uses the AST directly with type annotations as the IR.
 
 **IR Properties:**
 - Each expression node has `.type` field set
@@ -666,14 +666,14 @@ While some compilers use intermediate representations, EDULANG uses the AST dire
 ### 10.2 Example IR (Annotated AST)
 ```
 Program "Example"
-├─ VarDecl: int x (type="int", initialized=true)
-│  └─ Literal: 5 (type="int")
-├─ VarDecl: float y (type="float", initialized=true)
-│  └─ Literal: 3.14 (type="float")
-└─ WriteNode
-   └─ BinaryExpr: x + y (type="float")
-      ├─ Variable: x (type="int")
-      └─ Variable: y (type="float")
+â”œâ”€ VarDecl: int x (type="int", initialized=true)
+â”‚  â””â”€ Literal: 5 (type="int")
+â”œâ”€ VarDecl: float y (type="float", initialized=true)
+â”‚  â””â”€ Literal: 3.14 (type="float")
+â””â”€ WriteNode
+   â””â”€ BinaryExpr: x + y (type="float")
+      â”œâ”€ Variable: x (type="int")
+      â””â”€ Variable: y (type="float")
 ```
 
 ---
@@ -696,7 +696,7 @@ public:
     // Utility methods
     std::string indent();
     std::string dedent();
-    std::string getCType(const std::string& edulangType);
+    std::string getCType(const std::string& ParseXType);
 };
 ```
 
@@ -704,34 +704,34 @@ public:
 
 #### Literals
 ```
-Int:     "5" → "5"
-Float:   "3.14" → "3.14f"
-String:  "hello" → "\"hello\""
-Bool:    "true" → "1"
-          "false" → "0"
+Int:     "5" â†’ "5"
+Float:   "3.14" â†’ "3.14f"
+String:  "hello" â†’ "\"hello\""
+Bool:    "true" â†’ "1"
+          "false" â†’ "0"
 ```
 
 #### Variables
 ```
-int x = 5  →  int x = 5;
+int x = 5  â†’  int x = 5;
 ```
 
 #### Operations
 ```
-x + y      →  (x + y)
-x > 5      →  (x > 5)
-not x      →  (!x)
+x + y      â†’  (x + y)
+x > 5      â†’  (x > 5)
+not x      â†’  (!x)
 ```
 
 #### Control Flow
 ```
-if cond then          →  if (cond) {
+if cond then          â†’  if (cond) {
   ...                        ...
 else                   } else {
   ...                        ...
 endif                  }
 
-while cond do          →  while (cond) {
+while cond do          â†’  while (cond) {
   ...                        ...
 endwhile               }
 ```
@@ -742,7 +742,7 @@ function add(int a, int b) returns int
   return a + b
 endfunction
 
-→
+â†’
 
 int add(int a, int b) {
     return (a + b);
@@ -751,17 +751,17 @@ int add(int a, int b) {
 
 #### I/O Operations
 ```
-write x          →  printf("%d\n", x);
-write "text"     →  printf("text\n");
-read x           →  scanf("%d", &x);
+write x          â†’  printf("%d\n", x);
+write "text"     â†’  printf("text\n");
+read x           â†’  scanf("%d", &x);
 ```
 
 ---
 
 ## 12. Example: Complete Compilation Pipeline
 
-### 12.1 Source Code (.edu)
-```edulang
+### 12.1 Source Code (.px)
+```ParseX
 program Fibonacci
 
   function fibonacci(int n) returns int
@@ -798,23 +798,23 @@ Token(KEYWORD_INT, "int", 3:38)
 ### 12.3 AST (After Parser)
 ```
 ProgramNode
-├─ name: "Fibonacci"
-├─ declarations:
-│  └─ FunctionNode
-│     ├─ name: "fibonacci"
-│     ├─ params: [(int, n)]
-│     ├─ returnType: "int"
-│     └─ statements:
-│        └─ IfNode
-│           ├─ condition: BinaryExprNode(<=)
-│           ├─ thenBranch: [ReturnNode(VariableNode(n))]
-│           └─ elseBranch:
-│              ├─ VarDeclNode(f1)
-│              ├─ VarDeclNode(f2)
-│              └─ ReturnNode(BinaryExprNode(+))
-└─ statements:
-   ├─ VarDeclNode(result)
-   └─ WriteNode(VariableNode(result))
+â”œâ”€ name: "Fibonacci"
+â”œâ”€ declarations:
+â”‚  â””â”€ FunctionNode
+â”‚     â”œâ”€ name: "fibonacci"
+â”‚     â”œâ”€ params: [(int, n)]
+â”‚     â”œâ”€ returnType: "int"
+â”‚     â””â”€ statements:
+â”‚        â””â”€ IfNode
+â”‚           â”œâ”€ condition: BinaryExprNode(<=)
+â”‚           â”œâ”€ thenBranch: [ReturnNode(VariableNode(n))]
+â”‚           â””â”€ elseBranch:
+â”‚              â”œâ”€ VarDeclNode(f1)
+â”‚              â”œâ”€ VarDeclNode(f2)
+â”‚              â””â”€ ReturnNode(BinaryExprNode(+))
+â””â”€ statements:
+   â”œâ”€ VarDeclNode(result)
+   â””â”€ WriteNode(VariableNode(result))
 ```
 
 ### 12.4 Generated C Code
@@ -841,8 +841,8 @@ int main() {
 
 ### 12.5 Compilation & Execution
 ```bash
-$ edulang fibonacci.edu -o fibonacci
-[Compiling: fibonacci.edu]
+$ ParseX fibonacci.px -o fibonacci
+[Compiling: fibonacci.px]
 [Generating: fibonacci.c]
 [Running: gcc -o fibonacci fibonacci.c -lm]
 [Output saved to: fibonacci]
@@ -856,51 +856,51 @@ $ ./fibonacci
 ## 13. Project Folder Structure
 
 ```
-d:/Edulang/
-│
-├── README.md                          # Project overview
-├── LANGUAGE_DESIGN.md                 # This document
-├── CMakeLists.txt                     # Build configuration
-├── Makefile                           # Simple build
-│
-├── src/
-│   ├── main.cpp                       # Entry point
-│   ├── lexer.h / lexer.cpp           # Tokenization
-│   ├── token.h                        # Token definitions
-│   ├── parser.h / parser.cpp         # Parsing
-│   ├── ast.h                          # AST node definitions
-│   ├── semantic_analyzer.h / semantic_analyzer.cpp
-│   ├── code_generator.h / code_generator.cpp
-│   ├── symbol_table.h / symbol_table.cpp
-│   └── utils.h / utils.cpp           # Helper functions
-│
-├── tests/
-│   ├── test_lexer.cpp                # Lexer tests
-│   ├── test_parser.cpp               # Parser tests
-│   ├── test_semantic.cpp             # Semantic analyzer tests
-│   ├── test_codegen.cpp              # Code generator tests
-│   └── test_integration.cpp          # End-to-end tests
-│
-├── examples/
-│   ├── hello_world.edu               # Hello world program
-│   ├── variables.edu                 # Variable declarations
-│   ├── functions.edu                 # Function definitions
-│   ├── fibonacci.edu                 # Fibonacci example
-│   ├── array_sum.edu                 # Array operations
-│   └── generated/
-│       ├── hello_world.c             # Generated C code
-│       ├── fibonacci.c               # Generated C code
-│       └── ... (other generated files)
-│
-├── docs/
-│   ├── VIVA_GUIDE.md                 # How to explain in viva
-│   ├── IMPLEMENTATION_NOTES.md       # Technical notes
-│   ├── ERROR_HANDLING.md             # Error messages & recovery
-│   └── GRAMMAR.ebnf                  # Formal grammar
-│
-└── build/
-    ├── edulang (executable)          # Compiled compiler
-    └── ... (object files, binaries)
+d:/ParseX/
+â”‚
+â”œâ”€â”€ README.md                          # Project overview
+â”œâ”€â”€ LANGUAGE_DESIGN.md                 # This document
+â”œâ”€â”€ CMakeLists.txt                     # Build configuration
+â”œâ”€â”€ Makefile                           # Simple build
+â”‚
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ main.cpp                       # Entry point
+â”‚   â”œâ”€â”€ lexer.h / lexer.cpp           # Tokenization
+â”‚   â”œâ”€â”€ token.h                        # Token definitions
+â”‚   â”œâ”€â”€ parser.h / parser.cpp         # Parsing
+â”‚   â”œâ”€â”€ ast.h                          # AST node definitions
+â”‚   â”œâ”€â”€ semantic_analyzer.h / semantic_analyzer.cpp
+â”‚   â”œâ”€â”€ code_generator.h / code_generator.cpp
+â”‚   â”œâ”€â”€ symbol_table.h / symbol_table.cpp
+â”‚   â””â”€â”€ utils.h / utils.cpp           # Helper functions
+â”‚
+â”œâ”€â”€ tests/
+â”‚   â”œâ”€â”€ test_lexer.cpp                # Lexer tests
+â”‚   â”œâ”€â”€ test_parser.cpp               # Parser tests
+â”‚   â”œâ”€â”€ test_semantic.cpp             # Semantic analyzer tests
+â”‚   â”œâ”€â”€ test_codegen.cpp              # Code generator tests
+â”‚   â””â”€â”€ test_integration.cpp          # End-to-end tests
+â”‚
+â”œâ”€â”€ examples/
+â”‚   â”œâ”€â”€ hello_world.px               # Hello world program
+â”‚   â”œâ”€â”€ variables.px                 # Variable declarations
+â”‚   â”œâ”€â”€ functions.px                 # Function definitions
+â”‚   â”œâ”€â”€ fibonacci.px                 # Fibonacci example
+â”‚   â”œâ”€â”€ array_sum.px                 # Array operations
+â”‚   â””â”€â”€ generated/
+â”‚       â”œâ”€â”€ hello_world.c             # Generated C code
+â”‚       â”œâ”€â”€ fibonacci.c               # Generated C code
+â”‚       â””â”€â”€ ... (other generated files)
+â”‚
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ VIVA_GUIDE.md                 # How to explain in viva
+â”‚   â”œâ”€â”€ IMPLEMENTATION_NOTES.md       # Technical notes
+â”‚   â”œâ”€â”€ ERROR_HANDLING.md             # Error messages & recovery
+â”‚   â””â”€â”€ GRAMMAR.ebnf                  # Formal grammar
+â”‚
+â””â”€â”€ build/
+    â”œâ”€â”€ ParseX (executable)          # Compiled compiler
+    â””â”€â”€ ... (object files, binaries)
 ```
 
 ---
@@ -964,37 +964,37 @@ d:/Edulang/
 ### 15.1 Lexer Errors
 ```
 Error: Invalid character '@' at line 5, column 12
-  → Skip character and continue
+  â†’ Skip character and continue
   
 Error: Unterminated string at line 8
-  → Report error and recover at newline
+  â†’ Report error and recover at newline
 ```
 
 ### 15.2 Parser Errors
 ```
 Error: Expected ';' but found 'int' at line 3
-  → Suggest missing token
-  → Try to recover and continue
+  â†’ Suggest missing token
+  â†’ Try to recover and continue
   
 Error: Unexpected token 'endprogram' in statement
-  → Recover to next statement or end block
+  â†’ Recover to next statement or end block
 ```
 
 ### 15.3 Semantic Errors
 ```
 Error: Variable 'count' used before declaration at line 5
-  → Continue analysis but mark as error
+  â†’ Continue analysis but mark as error
   
 Error: Type mismatch in operation at line 7
-  → Infer type from context if possible
-  → Otherwise, use default type
+  â†’ Infer type from context if possible
+  â†’ Otherwise, use default type
 ```
 
 ### 15.4 Code Generation Errors
 ```
 Error: Function 'foo' not found during generation
-  → Should have been caught in semantic phase
-  → Still check and emit helpful message
+  â†’ Should have been caught in semantic phase
+  â†’ Still check and emit helpful message
 ```
 
 ---
@@ -1005,7 +1005,7 @@ Error: Function 'foo' not found during generation
 
 **Q1: What is the purpose of your language?**
 ```
-A: EDULANG is an educational programming language designed to teach 
+A: ParseX is an educational programming language designed to teach 
 students about compiler construction. It demonstrates all major compiler 
 phases: lexical analysis, parsing, semantic analysis, and code generation.
 ```
@@ -1040,7 +1040,7 @@ performance for an educational compiler.
 ```
 A: During semantic analysis, each expression is assigned a type. When 
 two values are combined, we check if the operation is valid for their types.
-We support implicit type promotion (int→float) and report type mismatches.
+We support implicit type promotion (intâ†’float) and report type mismatches.
 ```
 
 **Q6: Explain code generation approach.**
@@ -1070,11 +1070,11 @@ A: We use several:
 
 ### 16.2 Live Demonstration Script
 ```
-Step 1: Show source code (.edu file)
-  "This is our EDULANG program that calculates Fibonacci numbers."
+Step 1: Show source code (.px file)
+  "This is our ParseX program that calculates Fibonacci numbers."
 
 Step 2: Run compiler
-  $ ./edulang fibonacci.edu -o fibonacci
+  $ ./ParseX fibonacci.px -o fibonacci
   [Shows: Lexer tokens, Parser output, Semantic checks]
 
 Step 3: Show generated C code
@@ -1103,7 +1103,7 @@ prioritizes educational clarity. The pipeline is similar, but with
 simplified analysis and no optimizations.
 ```
 
-**Q: Can you extend EDULANG further?**
+**Q: Can you extend ParseX further?**
 ```
 A: Yes! Possible extensions:
 - Structs for basic OOP
@@ -1117,7 +1117,7 @@ A: Yes! Possible extensions:
 ```
 A: We could add an optimization phase between semantic analysis and 
 code generation. Examples:
-- Constant folding: 5 + 3 → 8
+- Constant folding: 5 + 3 â†’ 8
 - Dead code elimination
 - Common subexpression elimination
 However, for this project, clarity is prioritized over performance.
@@ -1136,7 +1136,7 @@ A: We wrote comprehensive tests:
 
 ## Summary
 
-EDULANG is a carefully designed educational compiler project that clearly demonstrates:
+ParseX is a carefully designed educational compiler project that clearly demonstrates:
 
 1. **Lexical Analysis:** Tokenization with state tracking
 2. **Syntax Analysis:** Recursive descent parsing building an AST
@@ -1148,5 +1148,5 @@ The language is minimal yet complete enough to run interesting programs. The com
 ---
 
 **Author's Note for Viva:**
-"EDULANG demonstrates that you don't need thousands of lines of code to build a complete compiler. By focusing on clarity and sound design principles, we created a tool that clearly teaches each compiler phase. The generated C code's readability proves that proper semantic analysis leads to correct code generation."
+"ParseX demonstrates that you don't need thousands of lines of code to build a complete compiler. By focusing on clarity and sound design principles, we created a tool that clearly teaches each compiler phase. The generated C code's readability proves that proper semantic analysis leads to correct code generation."
 

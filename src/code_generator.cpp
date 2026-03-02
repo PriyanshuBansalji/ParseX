@@ -5,7 +5,7 @@
  * Constructor
  */
 CodeGenerator::CodeGenerator() 
-    : indentLevel(0), inFunction(false) {
+    : currentStream(&globalVars), indentLevel(0), inFunction(false), inMain(false) {
     // Add standard headers
     headerCode << "#include <stdio.h>\n"
                << "#include <stdlib.h>\n"
@@ -42,18 +42,22 @@ std::string CodeGenerator::generate(ProgramNode* ast) {
 void CodeGenerator::visit(ProgramNode* node) {
     // Process declarations
     inFunction = false;
+    inMain = false;
+    currentStream = &globalVars;
     for (auto& decl : node->declarations) {
         decl->accept(this);
     }
 
     // Process statements (main body) - treat as if we're in a function
-    inFunction = true;  // Main code goes into mainCode section
+    inFunction = false; 
+    inMain = true;
+    currentStream = &mainCode;
     indentLevel = 1;
     for (auto& stmt : node->statements) {
         stmt->accept(this);
     }
     indentLevel = 0;
-    inFunction = false;
+    inMain = false;
 }
 
 /**
@@ -62,16 +66,16 @@ void CodeGenerator::visit(ProgramNode* node) {
 void CodeGenerator::visit(VarDeclNode* node) {
     std::string cType = getCType(node->type);
     
-    if (inFunction) {
+    if (inFunction || inMain) {
         // Inside a function - can use initializers
-        mainCode << getIndent() << cType << " " << node->name;
+        (*currentStream) << getIndent() << cType << " " << node->name;
         
         if (node->initializer) {
             node->initializer->accept(this);
-            mainCode << " = " << lastExprResult;
+            (*currentStream) << " = " << lastExprResult;
         }
         
-        mainCode << ";\n";
+        (*currentStream) << ";\n";
     } else {
         // Global scope - check if initializer is a simple literal
         bool isSimpleLiteral = false;
@@ -91,7 +95,8 @@ void CodeGenerator::visit(VarDeclNode* node) {
             globalVars << cType << " " << node->name << ";\n";
             
             if (node->initializer) {
-                mainCode << getIndent() << node->name;
+                // Use default 1 indent for mainCode body initialization block
+                mainCode << "    " << node->name;
                 node->initializer->accept(this);
                 mainCode << " = " << lastExprResult << ";\n";
             }
@@ -105,9 +110,7 @@ void CodeGenerator::visit(VarDeclNode* node) {
 void CodeGenerator::visit(ArrayDeclNode* node) {
     std::string cType = getCType(node->type);
     
-    std::stringstream& output = inFunction ? mainCode : globalVars;
-    
-    output << getIndent() << cType << " " << node->name 
+    (*currentStream) << getIndent() << cType << " " << node->name 
            << "[" << node->size << "];\n";
 }
 
@@ -128,6 +131,8 @@ void CodeGenerator::visit(FunctionNode* node) {
     functionDefs << ") {\n";
     
     inFunction = true;
+    inMain = false;
+    currentStream = &functionDefs;
     indentLevel = 1;
     
     // Function body
@@ -138,36 +143,33 @@ void CodeGenerator::visit(FunctionNode* node) {
     indentLevel = 0;
     functionDefs << "}\n\n";
     inFunction = false;
+    currentStream = &globalVars;
 }
 
 /**
  * Visit Assignment Node
  */
 void CodeGenerator::visit(AssignmentNode* node) {
-    std::stringstream& output = inFunction ? mainCode : globalVars;
-    
-    output << getIndent() << node->target;
+    (*currentStream) << getIndent() << node->target;
     
     if (node->index) {
-        output << "[";
+        (*currentStream) << "[";
         node->index->accept(this);
-        output << lastExprResult << "]";
+        (*currentStream) << lastExprResult << "]";
     }
     
-    output << " = ";
+    (*currentStream) << " = ";
     node->value->accept(this);
-    output << lastExprResult << ";\n";
+    (*currentStream) << lastExprResult << ";\n";
 }
 
 /**
  * Visit If Statement
  */
 void CodeGenerator::visit(IfNode* node) {
-    std::stringstream& output = inFunction ? mainCode : globalVars;
-    
-    output << getIndent() << "if (";
+    (*currentStream) << getIndent() << "if (";
     node->condition->accept(this);
-    output << lastExprResult << ") {\n";
+    (*currentStream) << lastExprResult << ") {\n";
     
     indent();
     for (auto& stmt : node->thenBranch) {
@@ -176,7 +178,7 @@ void CodeGenerator::visit(IfNode* node) {
     dedent();
     
     if (!node->elseBranch.empty()) {
-        output << getIndent() << "} else {\n";
+        (*currentStream) << getIndent() << "} else {\n";
         indent();
         for (auto& stmt : node->elseBranch) {
             stmt->accept(this);
@@ -184,18 +186,16 @@ void CodeGenerator::visit(IfNode* node) {
         dedent();
     }
     
-    output << getIndent() << "}\n";
+    (*currentStream) << getIndent() << "}\n";
 }
 
 /**
  * Visit While Statement
  */
 void CodeGenerator::visit(WhileNode* node) {
-    std::stringstream& output = inFunction ? mainCode : globalVars;
-    
-    output << getIndent() << "while (";
+    (*currentStream) << getIndent() << "while (";
     node->condition->accept(this);
-    output << lastExprResult << ") {\n";
+    (*currentStream) << lastExprResult << ") {\n";
     
     indent();
     for (auto& stmt : node->body) {
@@ -203,24 +203,22 @@ void CodeGenerator::visit(WhileNode* node) {
     }
     dedent();
     
-    output << getIndent() << "}\n";
+    (*currentStream) << getIndent() << "}\n";
 }
 
 /**
  * Visit Return Statement
  */
 void CodeGenerator::visit(ReturnNode* node) {
-    std::stringstream& output = functionDefs;
-    
-    output << getIndent() << "return";
+    (*currentStream) << getIndent() << "return";
     
     if (node->value) {
-        output << " ";
+        (*currentStream) << " ";
         node->value->accept(this);
-        output << lastExprResult;
+        (*currentStream) << lastExprResult;
     }
     
-    output << ";\n";
+    (*currentStream) << ";\n";
 }
 
 /**
@@ -230,45 +228,43 @@ void CodeGenerator::visit(ReturnNode* node) {
  * Visit Write Statement
  */
 void CodeGenerator::visit(WriteNode* node) {
-    std::stringstream& output = inFunction ? mainCode : globalVars;
-    
-    output << getIndent();
+    (*currentStream) << getIndent();
     
     // Check if it's a literal
     if (auto literal = dynamic_cast<LiteralNode*>(node->expression.get())) {
         // For string literals, just print them directly with newline
         if (node->expression->type == "string") {
             // literal->value contains the actual string value
-            output << "printf(\"" << literal->value << "\\n\");\n";
+            (*currentStream) << "printf(\"" << literal->value << "\\n\");\n";
         } else if (node->expression->type == "int") {
-            output << "printf(\"%d\\n\", " << literal->value << ");\n";
+            (*currentStream) << "printf(\"%d\\n\", " << literal->value << ");\n";
         } else if (node->expression->type == "float") {
-            output << "printf(\"%.6f\\n\", " << literal->value << ");\n";
+            (*currentStream) << "printf(\"%.6f\\n\", " << literal->value << ");\n";
         } else if (node->expression->type == "bool") {
-            output << "printf(\"%s\\n\", " << literal->value << " ? \"true\" : \"false\");\n";
+            (*currentStream) << "printf(\"%s\\n\", " << literal->value << " ? \"true\" : \"false\");\n";
         }
     } else {
         // For non-literal expressions, evaluate first
-        output << "printf(";
+        (*currentStream) << "printf(";
         
         if (node->expression->type == "string") {
-            output << "\"%s\\n\", ";
+            (*currentStream) << "\"%s\\n\", ";
         } else if (node->expression->type == "float") {
-            output << "\"%.6f\\n\", ";
+            (*currentStream) << "\"%.6f\\n\", ";
         } else if (node->expression->type == "bool") {
-            output << "\"%s\\n\", ";
+            (*currentStream) << "\"%s\\n\", ";
         } else {
-            output << "\"%d\\n\", ";
+            (*currentStream) << "\"%d\\n\", ";
         }
         
         node->expression->accept(this);
         
         if (node->expression->type == "bool") {
-            output << lastExprResult << " ? \"true\" : \"false\"";
+            (*currentStream) << lastExprResult << " ? \"true\" : \"false\"";
         } else {
-            output << lastExprResult;
+            (*currentStream) << lastExprResult;
         }
-        output << ");\n";
+        (*currentStream) << ");\n";
     }
 }
 
@@ -276,9 +272,7 @@ void CodeGenerator::visit(WriteNode* node) {
  * Visit Read Statement
  */
 void CodeGenerator::visit(ReadNode* node) {
-    std::stringstream& output = inFunction ? mainCode : globalVars;
-    
-    output << getIndent() << "scanf(\"%d\", &" << node->varName << ");\n";
+    (*currentStream) << getIndent() << "scanf(\"%d\", &" << node->varName << ");\n";
 }
 
 /**
@@ -341,15 +335,16 @@ void CodeGenerator::visit(UnaryExprNode* node) {
  * Visit Function Call Node
  */
 void CodeGenerator::visit(FunctionCallNode* node) {
-    lastExprResult = node->name + "(";
+    std::string callStr = node->name + "(";
     
     for (size_t i = 0; i < node->arguments.size(); i++) {
-        if (i > 0) lastExprResult += ", ";
+        if (i > 0) callStr += ", ";
         node->arguments[i]->accept(this);
-        lastExprResult += lastExprResult;
+        callStr += lastExprResult;
     }
     
-    lastExprResult += ")";
+    callStr += ")";
+    lastExprResult = callStr;
 }
 
 // ============================================================================
@@ -372,12 +367,12 @@ std::string CodeGenerator::getIndent() {
     return indent;
 }
 
-std::string CodeGenerator::getCType(const std::string& edulangType) {
-    if (edulangType == "int") return "int";
-    if (edulangType == "float") return "float";
-    if (edulangType == "bool") return "int";  // bool as int in C
-    if (edulangType == "string") return "char*";
-    if (edulangType == "void") return "void";
+std::string CodeGenerator::getCType(const std::string& ParseXType) {
+    if (ParseXType == "int") return "int";
+    if (ParseXType == "float") return "float";
+    if (ParseXType == "bool") return "int";  // bool as int in C
+    if (ParseXType == "string") return "char*";
+    if (ParseXType == "void") return "void";
     return "int";  // default
 }
 

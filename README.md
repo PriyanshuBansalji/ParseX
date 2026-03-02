@@ -1,6 +1,6 @@
-# EDULANG - An Educational Programming Language & Compiler
+# ParseX - An Educational Programming Language & Compiler
 
-Welcome to EDULANG! This project demonstrates how to design and build a complete compiler for an educational programming language that compiles to C code.
+Welcome to ParseX! This project demonstrates how to design and build a complete compiler for an educational programming language that compiles to C code.
 
 ## Quick Start
 
@@ -8,33 +8,33 @@ Welcome to EDULANG! This project demonstrates how to design and build a complete
 
 **Using Make (Recommended for Linux/macOS):**
 ```bash
-cd d:/Edulang
+cd d:/ParseX
 make all
-./build/edulang examples/hello_world.edu -o generated.c
+./build/ParseX examples/hello_world.px -o generated.c
 ```
 
 **Using CMake:**
 ```bash
-cd d:/Edulang
+cd d:/ParseX
 mkdir build
 cd build
 cmake ..
 cmake --build .
-./bin/edulang ../examples/hello_world.edu -o generated.c
+./bin/ParseX ../examples/hello_world.px -o generated.c
 ```
 
 **Using Compiler Directly (Windows/Visual Studio):**
 ```bash
-cd d:\Edulang\src
-g++ -std=c++17 *.cpp -o ..\edulang.exe
-..\edulang.exe ..\examples\hello_world.edu -o hello.c
+cd d:\ParseX\src
+g++ -std=c++17 *.cpp -o ..\ParseX.exe
+..\ParseX.exe ..\examples\hello_world.px -o hello.c
 ```
 
 ### Running Your First Program
 
 ```bash
-# Compile EDULANG source to C
-edulang hello_world.edu -o hello.c -v
+# Compile ParseX source to C
+ParseX hello_world.px -o hello.c -v
 
 # Compile C code to executable
 gcc -o hello hello.c
@@ -46,7 +46,7 @@ gcc -o hello hello.c
 
 ## Language Overview
 
-EDULANG is a simple, educational programming language designed to clearly demonstrate compiler phases.
+ParseX is a simple, educational programming language designed to clearly demonstrate compiler phases.
 
 ### Key Features
 - **Strongly Typed:** int, float, bool, string
@@ -59,14 +59,14 @@ EDULANG is a simple, educational programming language designed to clearly demons
 ### Example Programs
 
 **Hello World:**
-```edulang
+```ParseX
 program HelloWorld
   write "Hello, World!"
 endprogram
 ```
 
 **Variables and Arithmetic:**
-```edulang
+```ParseX
 program Calculator
   int x = 5
   int y = 10
@@ -76,7 +76,7 @@ endprogram
 ```
 
 **Functions:**
-```edulang
+```ParseX
 program FunctionExample
   
   function add(int a, int b) returns int
@@ -90,7 +90,7 @@ endprogram
 ```
 
 **Loops:**
-```edulang
+```ParseX
 program CountToTen
   int i = 1
   while i <= 10 do
@@ -101,7 +101,7 @@ endprogram
 ```
 
 **Arrays:**
-```edulang
+```ParseX
 program ArrayExample
   array int numbers[5]
   numbers[0] = 10
@@ -112,20 +112,20 @@ endprogram
 
 ## Compiler Architecture
 
-The EDULANG compiler consists of 5 phases:
+The ParseX compiler consists of 5 phases:
 
 ```
-Source Code (.edu)
-        ↓
-   [LEXER] → Tokens
-        ↓
-   [PARSER] → AST
-        ↓
-[SEMANTIC ANALYZER] → Annotated AST
-        ↓
- [CODE GENERATOR] → C Code
-        ↓
-    [GCC] → Executable
+Source Code (.px)
+        â†“
+   [LEXER] â†’ Tokens
+        â†“
+   [PARSER] â†’ AST
+        â†“
+[SEMANTIC ANALYZER] â†’ Annotated AST
+        â†“
+ [CODE GENERATOR] â†’ C Code
+        â†“
+    [GCC] â†’ Executable
 ```
 
 ### Phase 1: Lexical Analysis (Lexer)
@@ -157,42 +157,42 @@ Source Code (.edu)
 ## Project Structure
 
 ```
-d:/Edulang/
-├── LANGUAGE_DESIGN.md         # Comprehensive language design doc
-├── README.md                   # This file
-├── CMakeLists.txt             # CMake build configuration
-├── Makefile                   # Make build system
-│
-├── src/
-│   ├── main.cpp              # Entry point
-│   ├── token.h               # Token definitions
-│   ├── lexer.h/cpp           # Tokenization
-│   ├── parser.h/cpp          # Parsing (recursive descent)
-│   ├── ast.h/cpp             # AST node definitions
-│   ├── symbol_table.h/cpp    # Symbol table & scoping
-│   ├── semantic_analyzer.h/cpp # Type checking & validation
-│   └── code_generator.h/cpp  # C code generation
-│
-├── examples/
-│   ├── hello_world.edu       # Hello world
-│   ├── fibonacci.edu         # Recursive function
-│   ├── variables.edu         # Variable declarations
-│   ├── array_sum.edu         # Array operations
-│   ├── loops.edu             # Loop examples
-│   └── generated/            # Generated C files
-│
-├── tests/                    # Unit tests (ready for testing)
-└── docs/
-    └── VIVA_GUIDE.md         # How to explain in viva
+d:/ParseX/
+â”œâ”€â”€ LANGUAGE_DESIGN.md         # Comprehensive language design doc
+â”œâ”€â”€ README.md                   # This file
+â”œâ”€â”€ CMakeLists.txt             # CMake build configuration
+â”œâ”€â”€ Makefile                   # Make build system
+â”‚
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ main.cpp              # Entry point
+â”‚   â”œâ”€â”€ token.h               # Token definitions
+â”‚   â”œâ”€â”€ lexer.h/cpp           # Tokenization
+â”‚   â”œâ”€â”€ parser.h/cpp          # Parsing (recursive descent)
+â”‚   â”œâ”€â”€ ast.h/cpp             # AST node definitions
+â”‚   â”œâ”€â”€ symbol_table.h/cpp    # Symbol table & scoping
+â”‚   â”œâ”€â”€ semantic_analyzer.h/cpp # Type checking & validation
+â”‚   â””â”€â”€ code_generator.h/cpp  # C code generation
+â”‚
+â”œâ”€â”€ examples/
+â”‚   â”œâ”€â”€ hello_world.px       # Hello world
+â”‚   â”œâ”€â”€ fibonacci.px         # Recursive function
+â”‚   â”œâ”€â”€ variables.px         # Variable declarations
+â”‚   â”œâ”€â”€ array_sum.px         # Array operations
+â”‚   â”œâ”€â”€ loops.px             # Loop examples
+â”‚   â””â”€â”€ generated/            # Generated C files
+â”‚
+â”œâ”€â”€ tests/                    # Unit tests (ready for testing)
+â””â”€â”€ docs/
+    â””â”€â”€ VIVA_GUIDE.md         # How to explain in viva
 ```
 
 ## Command Line Usage
 
 ```bash
-edulang <input.edu> [-o output.c] [-v]
+ParseX <input.px> [-o output.c] [-v]
 
 Arguments:
-  input.edu    Input source file
+  input.px    Input source file
   -o FILE      Output C file (default: a.c)
   -v           Verbose output (shows tokens, AST info)
   -h           Show help
@@ -202,22 +202,22 @@ Arguments:
 
 ```bash
 # Compile to default output (a.c)
-edulang program.edu
+ParseX program.px
 
 # Compile with custom output
-edulang program.edu -o myprogram.c
+ParseX program.px -o myprogram.c
 
 # Compile with verbose output
-edulang program.edu -o myprogram.c -v
+ParseX program.px -o myprogram.c -v
 
 # Show help
-edulang -h
+ParseX -h
 ```
 
 ## How It Works: Complete Example
 
-### 1. Source Code (input.edu)
-```edulang
+### 1. Source Code (input.px)
+```ParseX
 program Add
   int x = 5
   int y = 3
@@ -241,16 +241,16 @@ Token(EOF_TOKEN, "", EOF)
 ### 3. AST (Parser Output)
 ```
 ProgramNode("Add")
-├─ VarDeclNode("int", "x")
-│  └─ LiteralNode("5")
-├─ VarDeclNode("int", "y")
-│  └─ LiteralNode("3")
-├─ VarDeclNode("int", "sum")
-│  └─ BinaryExprNode("+")
-│     ├─ VariableNode("x")
-│     └─ VariableNode("y")
-└─ WriteNode
-   └─ VariableNode("sum")
+â”œâ”€ VarDeclNode("int", "x")
+â”‚  â””â”€ LiteralNode("5")
+â”œâ”€ VarDeclNode("int", "y")
+â”‚  â””â”€ LiteralNode("3")
+â”œâ”€ VarDeclNode("int", "sum")
+â”‚  â””â”€ BinaryExprNode("+")
+â”‚     â”œâ”€ VariableNode("x")
+â”‚     â””â”€ VariableNode("y")
+â””â”€ WriteNode
+   â””â”€ VariableNode("sum")
 ```
 
 ### 4. Generated C Code
@@ -368,7 +368,7 @@ Semantic error: Function 'foo' not defined
 - Boolean: separate type, only for logic operations
 
 ### Type Checking Examples
-```edulang
+```ParseX
 int x = 5          // OK
 int y = 3.14       // Error: cannot assign float to int
 float z = x        // OK: implicit promotion
@@ -386,7 +386,7 @@ bool result = x > 5  // OK: comparison yields bool
 ## Example: Full Compilation Session
 
 ```bash
-$ cat > fib.edu << 'EOF'
+$ cat > fib.px << 'EOF'
 program Fibonacci
   function fib(int n) returns int
     if n <= 1 then
@@ -403,7 +403,7 @@ program Fibonacci
 endprogram
 EOF
 
-$ edulang fib.edu -o fib.c -v
+$ ParseX fib.px -o fib.c -v
 [1/5] Reading source file...
 [2/5] Lexical analysis...
   Generated 87 tokens
@@ -439,11 +439,11 @@ $ ./fib
 ## Testing
 
 Example files are in `examples/`:
-- `hello_world.edu` - Simple output
-- `fibonacci.edu` - Recursive function
-- `variables.edu` - Variable declarations
-- `array_sum.edu` - Array operations
-- `loops.edu` - Loop examples
+- `hello_world.px` - Simple output
+- `fibonacci.px` - Recursive function
+- `variables.px` - Variable declarations
+- `array_sum.px` - Array operations
+- `loops.px` - Loop examples
 
 Test with:
 ```bash
@@ -490,11 +490,11 @@ To understand this project better, read [LANGUAGE_DESIGN.md](LANGUAGE_DESIGN.md)
 
 **Error: "Cannot open file"**
 - Check file path and filename
-- Use correct extension (.edu)
+- Use correct extension (.px)
 
 **Type mismatch errors**
-- EDULANG is strictly typed
-- Explicit casts not supported (implicit promotion only: int → float)
+- ParseX is strictly typed
+- Explicit casts not supported (implicit promotion only: int â†’ float)
 
 **Function not defined**
 - Functions must be declared before use
@@ -506,7 +506,7 @@ This project is provided for educational purposes.
 
 ## Author Notes
 
-EDULANG demonstrates that building a compiler doesn't require thousands of lines of code. By focusing on clarity and sound design, we've created a tool that:
+ParseX demonstrates that building a compiler doesn't require thousands of lines of code. By focusing on clarity and sound design, we've created a tool that:
 
 - Clearly teaches all compiler phases
 - Is simple enough for students to understand

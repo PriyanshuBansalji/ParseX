@@ -5,7 +5,7 @@
 #include <iostream>
 
 /**
- * TokenType enumeration - represents all possible token types in EDULANG
+ * TokenType enumeration - represents all possible token types in ParseX
  */
 enum class TokenType {
     // Keywords
